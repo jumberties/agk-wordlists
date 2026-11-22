@@ -24,17 +24,24 @@ class Rule:
 
 
 def split_flags(text, long_flags):
+    """long_flags: True for two-letter flags (FLAG long), "num" for numbers between commas (FLAG num: the Serbian list)."""
+    if long_flags == "num":
+        return [flag for flag in text.split(",") if flag]
     return [text[i:i + 2] for i in range(0, len(text), 2)] if long_flags else list(text)
 
 
 class Affixes:
     def __init__(self, path):
-        text = open(path, "rb").read()
+        text = open(path, "rb").read().removeprefix(b"\xef\xbb\xbf")  # hr_HR starts with a byte-order mark
         self.encoding = re.search(rb"^SET\s+(\S+)", text, re.M).group(1).decode()
         decoded = text.decode(self.encoding)
-        self.long_flags = re.search(r"^FLAG\s+long", decoded, re.M) is not None
+        self.long_flags = "num" if re.search(r"^FLAG\s+num", decoded, re.M) else re.search(r"^FLAG\s+long", decoded, re.M) is not None
         # Flags of words that are no word on their own, or that must not be suggested.
-        self.invalid = set(re.findall(r"^(?:NEEDAFFIX|FORBIDDENWORD|NOSUGGEST|ONLYINCOMPOUND)\s+(\S+)", decoded, re.M))
+        self.invalid = set(re.findall(r"^(?:NEEDAFFIX|FORBIDDENWORD|NOSUGGEST|ONLYINCOMPOUND|SUBSTANDARD)\s+(\S+)", decoded, re.M))
+        # Flag aliases (AF, hr_HR): a word's "/360" stands for the flags of the 360th AF line.
+        self.aliases = [m.group(1) for m in re.finditer(r"^AF\s+(\S+)\s*(?:#.*)?$", decoded, re.M)]
+        if self.aliases and self.aliases[0].isdigit():
+            self.aliases = self.aliases[1:]  # the first AF line is their number
         self.prefixes, self.suffixes = {}, {}
         crosses = {}
         for line in decoded.split("\n"):
@@ -117,6 +124,8 @@ def all_forms(dic_path, aff_path, settings):
             for ending, general, spelled in respell:
                 if word.endswith(ending):
                     text = text.replace(general, spelled)
+            if affixes.aliases and text.isdigit():
+                text = affixes.aliases[int(text) - 1]
             flags = split_flags(text, affixes.long_flags)
             if affixes.invalid.intersection(flags):
                 continue
@@ -191,8 +200,11 @@ MPL = """# This file is available under the Mozilla Public License Version 1.1 (
 # or implied. See the License for the specific language governing rights and limitations under the License.
 """
 SOURCE = "# Original files and licence: https://github.com/jumberties/agk-wordlists\n"
-SELECTED = "# Changes by A Good Keyboard (2026-11-05): the affix rules applied to give plain forms, and only part of them kept, as described in tools/import-hunspell.py.\n"
+SELECTED = "# Changes by AGK (2026-11-05): the affix rules applied to give plain forms, and only part of them kept, as described in tools/import-hunspell.py.\n"
 
+LGPL = ("# This list is free software under the GNU Lesser General Public License (version {}); WITHOUT ANY WARRANTY.\n"
+        "# The original files, their licence and this script: https://github.com/jumberties/agk-wordlists\n")
+SELECTED_22 = "# Changes by AGK (2026-11-22): the affix rules applied to give plain forms, and only part of them kept, as described in tools/import-hunspell.py.\n"
 LANGUAGES = {
     "el": {
         # Forms of up to [0] letters, and the rest with a known beginning of at least [2] letters, but for the last [1].
@@ -201,7 +213,7 @@ LANGUAGES = {
         "one_accent": True,
         "header": "# Greek word forms selected from el_GR 0.9 (Hunspell), by tools/import-hunspell.py: a Modification of its el_GR.dic.\n" + MPL +
             "# Original authors: Steve Stavropoulos, Evripidis Papakostas and the contributors in README_el_GR.txt.\n" + SOURCE +
-            "# Changes by A Good Keyboard (2026-11-04): forms left out as described in tools/import-hunspell.py, converted to UTF-8.\n",
+            "# Changes by AGK (2026-11-04): forms left out as described in tools/import-hunspell.py, converted to UTF-8.\n",
     },
     "an": {
         # C, D: pronouns after the verb. E, F, V: elided before or after a word.
@@ -211,7 +223,7 @@ LANGUAGES = {
         "keep": aragonese_rule,
         "header": "# Aragonese word forms expanded from an_ES 0.3.0 (Hunspell), by tools/import-hunspell.py: a Modification of its an_ES.dic and an_ES.aff.\n" + MPL +
             "# Copyright (C) 2011 Santiago Paricio. Copyright (C) 2011-2026 Juan Pablo Martínez. See README_an_ES.txt.\n" + SOURCE +
-            "# Changes by A Good Keyboard (2026-11-04): the affix rules applied to give plain forms, without forms with an apostrophe or\n"
+            "# Changes by AGK (2026-11-04): the affix rules applied to give plain forms, without forms with an apostrophe or\n"
             "# a hyphen, abbreviations, the plurals of proper names, diminutives and most feminines made from a consonant, and verbs in\n"
             "# -car and -zar with the rules M and S instead of A.\n",
     },
@@ -251,6 +263,25 @@ LANGUAGES = {
             "# THIS SOFTWARE IS PROVIDED BY COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES ARE DISCLAIMED.\n" + SOURCE +
             "# Changes by AGK (2026-11-15): the suffix rules applied to give plain forms, without the prefixes, and only part of them kept, as\n"
             "# described in tools/import-hunspell.py.\n",
+    },
+    # Serbian, Croatian and Bosnian (2026-11-22). The Serbian list is the Latin one of the package (sr-Latn), Ekavian and Ijekavian.
+    "sr": {
+        "select": (6, 1, 5),
+        "header": "# Serbian word forms selected from the Serbian spelling dictionary of LibreOffice by Milutin Smiljanić, sr-Latn.dic and\n"
+            "# sr-Latn.aff (Hunspell), by tools/import-hunspell.py: a modified version. Offered under the GNU LGPL 3 or later, the MPL 2 or\n"
+            "# later or the GNU GPL 3 or later; used under the first.\n" + LGPL.format("3 or later") + SELECTED_22,
+    },
+    "hr": {
+        "select": (6, 1, 5),
+        "header": "# Croatian word forms selected from hr_HR (Hunspell; Denis Lacković, 2003, and the maintainers of\n"
+            "# https://github.com/krunose/hr-hunspell), by tools/import-hunspell.py: a modified version. Its README says LGPL/SISSL.\n"
+            + LGPL.format("2.1") + SELECTED_22,
+    },
+    "bs": {
+        "select": (6, 1, 5),
+        "header": "# Bosnian word forms selected from bs_BA (Hunspell, the Bosnian dictionary of LibreOffice), by tools/import-hunspell.py: a\n"
+            "# modified version. Offered under the GNU GPL 2 or later, the GNU LGPL 2.1 or later or the MPL 1.1 or later; used under the LGPL.\n"
+            + LGPL.format("2.1 or later") + SELECTED_22,
     },
     "ru": {
         "select": (6, 1, 5),

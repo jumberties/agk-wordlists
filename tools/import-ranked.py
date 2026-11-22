@@ -4,6 +4,8 @@
 Usage, from the root of the repository:
   tools/import-ranked.py eu LIMIT path/to/eu_ES.dic path/to/eu_ES.aff
   tools/import-ranked.py sv LIMIT path/to/ordlista-sv.txt
+  tools/import-ranked.py da LIMIT path/to/cor1.01b.tsv path/to/corext1.0.tsv
+  tools/import-ranked.py nb LIMIT path/to/nob-fullforms-sources.tsv      (Norsk ordbank 2026; nn: 20260915_norsk_ordbank_nno.tsv)
 
 LIMIT is the number of forms in the list that the keyboard does not have yet.
 
@@ -14,6 +16,15 @@ builds the cases of a word it does not know).
 
 Swedish: the list already has every form. First the word families the shipped text shows, then the rest by length, and last
 the forms in -s of another form (mostly genitives; core/WordShapes.kt builds the compounds).
+
+Danish: the forms of COR (Det Centrale Ordregister) 1.01b that it marks as normed (the last column 1; the 0 ones are generated
+comparisons nobody writes, "polygamere"), and those of COR.EXT 1.0 but their comparisons and adverbs; both CC0
+(ordregister.dk). Words with a space, a hyphen, an apostrophe, a full stop or a digit are left out, and abbreviations in capitals
+(ADA, AM). Ranked as the Swedish ones.
+
+Norwegian (nb, nn): the full-form lists of Norsk ordbank (Språkbanken, the National Library of Norway, CC BY 4.0), only the forms
+of the official dictionaries (source BOB for Bokmål, NOB for Nynorsk), not those only in Norsk Akademis ordbok (riksmål: efter,
+sne) nor the suggestions; same filters and ranking as Danish.
 """
 import collections
 import heapq
@@ -26,10 +37,18 @@ LGPL = "# This list is free software under the GNU Lesser General Public License
 HEADERS = {
     "eu": "# Basque word forms selected from Xuxen 5.4.10, as in Debian hunspell-eu, by tools/import-ranked.py: a modified version of its eu_ES.dic and eu_ES.aff.\n"
           + LGPL + "# Copyright (C) 2006-2007 Eleka Ingeniaritza Linguistikoa S.L. Copyright (C) 2014-2015 Elhuyar Hizkuntza eta Teknologia.\n" + SOURCE
-          + "# Changes by A Good Keyboard (2026-11-05): suffix chains applied to give plain forms, and only the forms described in the script kept.\n",
+          + "# Changes by AGK (2026-11-05): suffix chains applied to give plain forms, and only the forms described in the script kept.\n",
+    "da": "# Danish word forms selected from COR 1.01b and COR.EXT 1.0 (Det Centrale Ordregister: Dansk Sprognævn and Det Danske Sprog- og\n"
+          + "# Litteraturselskab, https://ordregister.dk, CC0 1.0: no rights reserved) by tools/import-ranked.py.\n",
+    "nb": "# Norwegian Bokmål word forms selected from Norsk ordbank (2026-09-15) by tools/import-ranked.py. Source: Norsk ordbank bokmål,\n"
+          + "# Språkbanken, the National Library of Norway, https://www.nb.no/sprakbanken/, Creative Commons Attribution 4.0 (CC BY 4.0).\n"
+          + "# Changes by AGK (2026-11-22): only the forms of Bokmålsordboka kept, selected as described in the script.\n",
+    "nn": "# Norwegian Nynorsk word forms selected from Norsk ordbank (2026-09-15) by tools/import-ranked.py. Source: Norsk ordbank nynorsk,\n"
+          + "# Språkbanken, the National Library of Norway, https://www.nb.no/sprakbanken/, Creative Commons Attribution 4.0 (CC BY 4.0).\n"
+          + "# Changes by AGK (2026-11-22): only the forms of Nynorskordboka kept, selected as described in the script.\n",
     "sv": "# Swedish word forms selected from ordlista-sv.txt of ordfinnare.se, the forms of SFOL 2.42 (Den Stora Fria Ordlistan), by tools/import-ranked.py: a modified version.\n"
           + LGPL + "# Copyright (C) 2003-2015 Goran Andersson.\n" + SOURCE
-          + "# Changes by A Good Keyboard (2026-11-05): only the forms described in the script kept.\n",
+          + "# Changes by AGK (2026-11-05): only the forms described in the script kept.\n",
 }
 
 
@@ -195,9 +214,60 @@ def swedish(limit, list_path):
     return set(heapq.nsmallest(limit, new, key=lambda word: swedish_tier(word, words, beginnings) + (word,)))
 
 
+# Danish.
+PLAIN = re.compile(r"^[^\W\d_]+$")
+ABBREVIATION = re.compile(r"^[^\W\d_a-zæøåäöüé]{2,}s?$")
+GENERATED = (".kompar", ".superl", ".adv")
+
+
+def danish(limit, cor_path, ext_path):
+    counts = known_counts("da")
+    beginnings = beginnings_of(counts, 4)
+    words = set()
+    with open(cor_path, encoding="utf-8") as rows:
+        for row in rows:
+            cells = row.rstrip("\n").split("\t")
+            if len(cells) >= 6 and cells[5] == "1" and PLAIN.match(cells[4]) and not ABBREVIATION.match(cells[4]):
+                words.add(cells[4])
+    with open(ext_path, encoding="utf-8") as rows:
+        for row in rows:
+            cells = row.rstrip("\n").split("\t")
+            if len(cells) >= 8 and PLAIN.match(cells[7]) and not ABBREVIATION.match(cells[7]) and not any(mark in cells[6] for mark in GENERATED):
+                words.add(cells[7])
+    new = [word for word in words if word.lower() not in counts]
+    print(f"da: {len(words)} formes a COR i COR.EXT, {len(new)} que el diccionari no té")
+    return set(heapq.nsmallest(limit, new, key=lambda word: swedish_tier(word, words, beginnings) + (word,)))
+
+
+# Norwegian.
+OFFICIAL = {"nb": "BOB", "nn": "NOB"}
+
+
+def norwegian(tag, limit, path):
+    counts = known_counts(tag)
+    beginnings = beginnings_of(counts, 4)
+    words = set()
+    with open(path, encoding="utf-8") as rows:
+        for row in rows:
+            cells = row.rstrip("\n").split("\t")
+            if len(cells) >= 7 and OFFICIAL[tag] in cells[6].split(",") and PLAIN.match(cells[3]) and not ABBREVIATION.match(cells[3]):
+                words.add(cells[3])
+    new = [word for word in words if word.lower() not in counts]
+    print(f"{tag}: {len(words)} formes a Norsk ordbank, {len(new)} que el diccionari no té")
+    return set(heapq.nsmallest(limit, new, key=lambda word: swedish_tier(word, words, beginnings) + (word,)))
+
+
 def main(tag, limit, *paths):
     limit = int(limit)
-    write_list(tag, basque(limit, *paths) if tag == "eu" else swedish(limit, *paths))
+    if tag == "eu":
+        forms = basque(limit, *paths)
+    elif tag == "da":
+        forms = danish(limit, *paths)
+    elif tag in OFFICIAL:
+        forms = norwegian(tag, limit, *paths)
+    else:
+        forms = swedish(limit, *paths)
+    write_list(tag, forms)
 
 
 if __name__ == "__main__":
