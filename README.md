@@ -11,33 +11,20 @@ The rest of the keyboard and its other dictionaries are not part of this reposit
 | Aragonese | [`lists/wordlist_an.txt`](lists/wordlist_an.txt) | 111,863 | an_ES 0.3.0 (13/10/2026) | Santiago Paricio, Juan Pablo Martínez | MPL 1.1 |
 | Romanian | [`lists/wordlist_ro.txt`](lists/wordlist_ro.txt) | 212,170 | RoSpell 3.3.10 | Rospell Team | MPL 1.1 |
 | Ukrainian | [`lists/wordlist_uk.txt`](lists/wordlist_uk.txt) | 322,129 | uk_UA of LibreOffice, based on dict_uk | Andriy Rysin | MPL 1.1 |
-| Basque | [`lists/wordlist_eu.txt`](lists/wordlist_eu.txt) | 245,000 | Xuxen 5.4.10, as in Debian hunspell-eu | Eleka Ingeniaritza Linguistikoa, Elhuyar Hizkuntza eta Teknologia | LGPL 3 or later |
 | Swedish | [`lists/wordlist_sv.txt`](lists/wordlist_sv.txt) | 270,000 | SFOL 2.42, in the form list of [ordfinnare.se](https://ordfinnare.se/sa-funkar-ordlistan/) | Göran Andersson | LGPL 3 |
 | Serbian | [`lists/wordlist_sr.txt`](lists/wordlist_sr.txt) | 258,836 | Serbian spelling dictionary of LibreOffice, sr-Latn (2019-04-19) | Milutin Smiljanić | LGPL 3 or later |
 | Croatian | [`lists/wordlist_hr.txt`](lists/wordlist_hr.txt) | 191,014 | hr_HR of [krunose/hr-hunspell](https://github.com/krunose/hr-hunspell) (November 2026) | Denis Lacković and the maintainers | LGPL |
-| Bosnian | [`lists/wordlist_bs.txt`](lists/wordlist_bs.txt) | 102,877 | bs_BA of LibreOffice | see its README | LGPL 2.1 or later |
 
 Each original offers its licence or a choice of them, see its README or LICENSE in [`sources/`](sources/). The modified lists keep the licence shown above and
 come without warranty. [`tools/import-ranked.py`](tools/import-ranked.py) is under the LGPL 3 ([`licenses/LGPL-3.0.txt`](licenses/LGPL-3.0.txt), with
-[`licenses/GPL-3.0.txt`](licenses/GPL-3.0.txt)), like the Basque and Swedish lists it makes; [`tools/import-hunspell.py`](tools/import-hunspell.py) is under the
-MPL 1.1 ([`licenses/MPL-1.1.txt`](licenses/MPL-1.1.txt)). The Serbian, Croatian and Bosnian lists are expanded from the Hunspell files in [`sources/`](sources/)
+[`licenses/GPL-3.0.txt`](licenses/GPL-3.0.txt)), like the Swedish list it makes; [`tools/import-hunspell.py`](tools/import-hunspell.py) is under the
+MPL 1.1 ([`licenses/MPL-1.1.txt`](licenses/MPL-1.1.txt)). The Serbian and Croatian lists are expanded from the Hunspell files in [`sources/`](sources/)
 by `tools/import-hunspell.py` and keep the LGPL.
 
 ## Aragonese, from the Aragonario
 
 [`aragonario/`](aragonario/) holds the Aragonese map, forms, sentences and counts derived from the Aragonario of the Gobierno de Aragón, under **CC BY-SA 4.0**
 (not one of the licences above). Their [README](aragonario/README.md) says what they are and what was changed.
-
-## Occitan, from Jornalet
-
-[`jornalet/`](jornalet/) holds Occitan word counts derived from the news of Jornalet (ADÒC), under **CC BY-SA 4.0** (the news are
-CC BY-SA 3.0). Their [README](jornalet/README.md) lists the articles and says what was changed.
-
-## Catalan, from Softcatalà's dictionary
-
-[`softcatala/`](softcatala/) holds Catalan verb forms taken from Softcatalà's dictionary (catalan-dict-tools), under the **GNU LGPL 2.1**
-([`licenses/LGPL-2.1.txt`](licenses/LGPL-2.1.txt), with [`licenses/GPL-2.0.txt`](licenses/GPL-2.0.txt)). The original is in
-[`sources/ca_softcatala/`](sources/ca_softcatala/); the [README](softcatala/README.md) says what was changed.
 
 ## What was changed
 
@@ -51,7 +38,6 @@ not followed. The settings of each language are in `LANGUAGES` in the script.
   Verbs in -car and -zar take the rules M and S instead of A (busqué, not buscé).
 * **Romanian:** productive prefixes not applied (ne-, re-).
 * **Ukrainian:** the typographic apostrophe becomes the straight one.
-* **Basque:** Hunspell chains suffixes, which gives about 2,900 million forms. Only the 500 endings the keyboard's text uses are generated, the rarer ones only for the stems that text shows; forms with a hyphen and proper names with an ending left out.
 * **Swedish:** 270,000 of the 667,385 forms: first the word families the keyboard's text shows, then the rest by length, and last the forms in -s of another form, mostly genitives.
 
 ## Checksums of the originals
@@ -66,6 +52,4 @@ not followed. The settings of each language are in `LANGUAGES` in the script.
 | `sources/ro_RO/ro_RO.aff` | `0c83a02f0ac5202c068e60e1aef5ce99e13d7f6c92ae8e68ca8b9e06829edfd1` |
 | `sources/uk_UA/uk_UA.dic` | `2e5a9e67be63bdb089b3459addb5d71113319d13768e277bcae20f3cc1ad5a93` |
 | `sources/uk_UA/uk_UA.aff` | `2219dd15e9802adebc45722c60943b1472640260491af38dd3e43b07e75585e6` |
-| `sources/eu_ES/eu_ES.dic` | `cbc809d1640e9ef66a238e45c3655f1b1ad0b595e394692d57444e9fe4c6a130` |
-| `sources/eu_ES/eu_ES.aff` | `2e7f67678d95327b14615c2ef6f1019d727e2e531409a30e3edf526ccff111b6` |
 | `sources/sv_SE/ordlista-sv.txt` | `a306590d572ea8146da59a1299df90b830c687f6760ccaab66a9bb9ae6bb475b` |

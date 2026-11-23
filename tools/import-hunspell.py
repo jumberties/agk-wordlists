@@ -244,14 +244,14 @@ LANGUAGES = {
         "no_prefixes": True,
         "header": "# Polish word forms selected from the sjp.pl spelling dictionary, 2026-05-11 (Hunspell), by tools/import-hunspell.py.\n"
             "# Used under the Creative Commons Attribution 4.0 International licence, https://creativecommons.org/licenses/by/4.0/\n"
-            "# Source: https://sjp.pl/sl/en/ See README_pl_PL.txt.\n" + SOURCE + SELECTED,
+            "# Source: https://sjp.pl/sl/en/ See README_pl_PL.txt.\n" + SELECTED,
     },
     "nl": {
         "select": (6, 3, 5),
         "apostrophe": True,
         "header": "# Dutch word forms selected from the OpenTaal spelling dictionary (Hunspell), by tools/import-hunspell.py.\n"
             "# Used under the Creative Commons Attribution 3.0 Unported licence, https://creativecommons.org/licenses/by/3.0/\n"
-            "# Creator: OpenTaal, https://opentaal.org. Source: https://github.com/OpenTaal/opentaal-hunspell See LICENSE.txt.\n" + SOURCE + SELECTED,
+            "# Creator: OpenTaal, https://opentaal.org. Source: https://github.com/OpenTaal/opentaal-hunspell See LICENSE.txt.\n" + SELECTED,
     },
     "lt": {
         # The verb prefixes (ne-, be-, iš-, pri-…) on every form give 36 million: only the plain forms, the prefixed ones the text shows.
@@ -260,11 +260,11 @@ LANGUAGES = {
         "header": "# Lithuanian word forms selected from ispell-lt (Hunspell lt_LT of LibreOffice), by tools/import-hunspell.py: a modified version.\n"
             "# Copyright (c) 2000-2020, Albertas Agejevas and contributors. All rights reserved. Used under its BSD-style licence:\n"
             "# redistributions must retain this notice, the conditions and the disclaimer, which are in COPYING next to the original files.\n"
-            "# THIS SOFTWARE IS PROVIDED BY COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES ARE DISCLAIMED.\n" + SOURCE +
+            "# THIS SOFTWARE IS PROVIDED BY COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES ARE DISCLAIMED.\n" +
             "# Changes by AGK (2026-11-15): the suffix rules applied to give plain forms, without the prefixes, and only part of them kept, as\n"
             "# described in tools/import-hunspell.py.\n",
     },
-    # Serbian, Croatian and Bosnian (2026-11-22). The Serbian list is the Latin one of the package (sr-Latn), Ekavian and Ijekavian.
+    # Serbian and Croatian (2026-11-22). The Serbian list is the Latin one of the package (sr-Latn), Ekavian and Ijekavian.
     "sr": {
         "select": (6, 1, 5),
         "header": "# Serbian word forms selected from the Serbian spelling dictionary of LibreOffice by Milutin Smiljanić, sr-Latn.dic and\n"
@@ -277,17 +277,11 @@ LANGUAGES = {
             "# https://github.com/krunose/hr-hunspell), by tools/import-hunspell.py: a modified version. Its README says LGPL/SISSL.\n"
             + LGPL.format("2.1") + SELECTED_22,
     },
-    "bs": {
-        "select": (6, 1, 5),
-        "header": "# Bosnian word forms selected from bs_BA (Hunspell, the Bosnian dictionary of LibreOffice), by tools/import-hunspell.py: a\n"
-            "# modified version. Offered under the GNU GPL 2 or later, the GNU LGPL 2.1 or later or the MPL 1.1 or later; used under the LGPL.\n"
-            + LGPL.format("2.1 or later") + SELECTED_22,
-    },
     "ru": {
         "select": (6, 1, 5),
         "header": "# Russian word forms selected from the dictionary of Alexander I. Lebedev (Hunspell), by tools/import-hunspell.py.\n"
             "# THIS IS A MODIFIED VERSION. Copyright (c) 1997-2008, Alexander I. Lebedev. All rights reserved.\n"
-            "# Its conditions and disclaimer are in README_ru_RU.txt, next to the original files.\n" + SOURCE + SELECTED,
+            "# Its conditions and disclaimer are in README_ru_RU.txt, next to the original files.\n" + SELECTED,
     },
 }
 
