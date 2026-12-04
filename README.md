@@ -8,7 +8,7 @@ The rest of the keyboard and its other dictionaries are not part of this reposit
 | Language | List | Forms | Original | Authors | Licence chosen |
 |---|---|--:|---|---|---|
 | Greek | [`lists/wordlist_el.txt`](lists/wordlist_el.txt) | 278,497 | el_GR 0.9 (14/03/2015) | Steve Stavropoulos, Evripidis Papakostas and contributors | MPL 1.1 |
-| Aragonese | [`lists/wordlist_an.txt`](lists/wordlist_an.txt) | 111,863 | an_ES 0.3.0 (13/10/2026) | Santiago Paricio, Juan Pablo Martínez | MPL 1.1 |
+| Aragonese | [`lists/wordlist_an.txt`](lists/wordlist_an.txt) | 489,653 | an_ES 1.1.0 (22/11/2026; until 2026-12-03, 0.3.0) | Santiago Paricio, Juan Pablo Martínez | MPL 1.1 |
 | Romanian | [`lists/wordlist_ro.txt`](lists/wordlist_ro.txt) | 212,170 | RoSpell 3.3.10 | Rospell Team | MPL 1.1 |
 | Ukrainian | [`lists/wordlist_uk.txt`](lists/wordlist_uk.txt) | 322,129 | uk_UA of LibreOffice, based on dict_uk | Andriy Rysin | MPL 1.1 |
 | Swedish | [`lists/wordlist_sv.txt`](lists/wordlist_sv.txt) | 270,000 | SFOL 2.42, in the form list of [ordfinnare.se](https://ordfinnare.se/sa-funkar-ordlistan/) | Göran Andersson | LGPL 3 |
@@ -46,8 +46,8 @@ not followed. The settings of each language are in `LANGUAGES` in the script.
 |---|---|
 | `sources/el_GR/el_GR.dic` | `e5b9b9c2cf05bbc59e03fe302b462dae85968f822f4fc219a8ed2879d6943720` |
 | `sources/el_GR/el_GR.aff` | `868dfe13ad7d34251915a745e44d38542831463d56e60732ba3a5bc1dcca582a` |
-| `sources/an_ES/an_ES.dic` | `7a551ae6fb720ab53f8bc052d4274ae4d60689f10be31e7d9425b761b78294e0` |
-| `sources/an_ES/an_ES.aff` | `afce5cdfcb8fd72f64e8a42602c1594560f7cdc62db3d86f1b62cb5397db6438` |
+| `sources/an_ES/an_ES.dic` | `2eddd5cc7acd45a8e651864b29cc5a6442114eddf900d43292fbe7bbb9dd93c6` |
+| `sources/an_ES/an_ES.aff` | `d0f95c548ebf994824a61fb03ebe4fd9f0099454b34a3c28e74a975934cd3dfd` |
 | `sources/ro_RO/ro_RO.dic` | `c26a9356f598a0ae89e7be650f6bdd9ba70acce66b41d7ab14c0c68639b6ed33` |
 | `sources/ro_RO/ro_RO.aff` | `0c83a02f0ac5202c068e60e1aef5ce99e13d7f6c92ae8e68ca8b9e06829edfd1` |
 | `sources/uk_UA/uk_UA.dic` | `2e5a9e67be63bdb089b3459addb5d71113319d13768e277bcae20f3cc1ad5a93` |

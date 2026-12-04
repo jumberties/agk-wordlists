@@ -221,7 +221,7 @@ LANGUAGES = {
         # Verbs in -car and -zar with the general flag A would give "buscé" and "comenzé": M and S are the rules with the spelling.
         "respell": (("car", "A", "M"), ("zar", "A", "S")),
         "keep": aragonese_rule,
-        "header": "# Aragonese word forms expanded from an_ES 0.3.0 (Hunspell), by tools/import-hunspell.py: a Modification of its an_ES.dic and an_ES.aff.\n" + MPL +
+        "header": "# Aragonese word forms expanded from an_ES 1.1.0 (Hunspell), by tools/import-hunspell.py: a Modification of its an_ES.dic and an_ES.aff.\n" + MPL +
             "# Copyright (C) 2011 Santiago Paricio. Copyright (C) 2011-2026 Juan Pablo Martínez. See README_an_ES.txt.\n" + SOURCE +
             "# Changes by AGK (2026-11-04): the affix rules applied to give plain forms, without forms with an apostrophe or\n"
             "# a hyphen, abbreviations, the plurals of proper names, diminutives and most feminines made from a consonant, and verbs in\n"
