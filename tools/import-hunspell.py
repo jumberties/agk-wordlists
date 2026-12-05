@@ -34,10 +34,14 @@ class Affixes:
     def __init__(self, path):
         text = open(path, "rb").read().removeprefix(b"\xef\xbb\xbf")  # hr_HR starts with a byte-order mark
         self.encoding = re.search(rb"^SET\s+(\S+)", text, re.M).group(1).decode()
+        self.encoding = ENCODINGS.get(self.encoding.lower(), self.encoding)   # bg_BG: "SET microsoft-cp1251"
         decoded = text.decode(self.encoding)
         self.long_flags = "num" if re.search(r"^FLAG\s+num", decoded, re.M) else re.search(r"^FLAG\s+long", decoded, re.M) is not None
         # Flags of words that are no word on their own, or that must not be suggested.
         self.invalid = set(re.findall(r"^(?:NEEDAFFIX|FORBIDDENWORD|NOSUGGEST|ONLYINCOMPOUND|SUBSTANDARD)\s+(\S+)", decoded, re.M))
+        # A suffix with this flag is a word only with a prefix that has it too (lv_LV: "jā" + the stem the suffix makes, the
+        # debitive "jābrauc"; "vis" + the comparative, "vislabāks"): never one without the other.
+        self.circumfix = set(re.findall(r"^CIRCUMFIX\s+(\S+)", decoded, re.M))
         # Flag aliases (AF, hr_HR): a word's "/360" stands for the flags of the 360th AF line.
         self.aliases = [m.group(1) for m in re.finditer(r"^AF\s+(\S+)\s*(?:#.*)?$", decoded, re.M)]
         if self.aliases and self.aliases[0].isdigit():
@@ -88,6 +92,15 @@ def expand(word, flags, affixes, skip, keep=None):
             if keep and not keep(word, rule) or affixes.invalid.intersection(rule.flags):
                 continue
             form = apply_suffix(word, rule)
+            if form and affixes.circumfix.intersection(rule.flags):
+                # Only with its prefix: the one among the rule's own flags that is a circumfix too.
+                for prefix_flag in rule.flags:
+                    for prefix in affixes.prefixes.get(prefix_flag, ()):
+                        if affixes.circumfix.intersection(prefix.flags):
+                            whole = apply_prefix(form, prefix)
+                            if whole:
+                                forms.add(whole)
+                continue
             if form:
                 forms.add(form)
                 suffixed.append((form, rule.cross))
@@ -98,7 +111,9 @@ def expand(word, flags, affixes, skip, keep=None):
             form = apply_prefix(word, rule)
             if form:
                 forms.add(form)
-            if rule.cross:
+            # On the word itself a circumfix prefix is whole when the entry has its flag (hunspell-sk: "viac/F" is najviac,
+            # "lepší/FP" najlepší); on a suffixed form it needs a suffix that is a circumfix too, which the loop above made.
+            if rule.cross and not affixes.circumfix.intersection(rule.flags):
                 for suffixed_form, cross in suffixed:
                     if cross:
                         form = apply_prefix(suffixed_form, rule)
@@ -117,7 +132,9 @@ def all_forms(dic_path, aff_path, settings):
     with open(dic_path, encoding=affixes.encoding) as lines:
         next(lines)
         for line in lines:
-            line = line.strip().split("\t")[0]
+            # The morphological fields some lists write after the word ("aligators/OoPp po:lietv1r", hunspell-sk and lv_LV after a
+            # space, others after a tab) are no flags.
+            line = MORPHOLOGY.sub("", line.strip().split("\t")[0])
             if not line or line.startswith("#"):
                 continue
             word, _, text = line.partition("/")
@@ -137,15 +154,27 @@ def all_forms(dic_path, aff_path, settings):
                 yield unicodedata.normalize("NFC", form)
 
 
+# "po:noun", "st:stem", "is:plural"…: a field of two letters, a colon and its value, at the end of a .dic line.
+MORPHOLOGY = re.compile(r"(?:\s+[a-z]{2}:\S+)+\s*$")
+# Names of encodings that Python calls otherwise.
+ENCODINGS = {"microsoft-cp1251": "cp1251"}
+
+
 def fold(word):
     decomposed = unicodedata.normalize("NFD", word.lower().replace("ς", "σ").replace("й", "\0"))
     return "".join(c for c in decomposed if not unicodedata.combining(c)).replace("\0", "й")
 
 
-def known_beginnings(tag):
+def known_beginnings(tag, layers=False):
+    """The beginnings (four letters or more) of the words the text has shown. [layers]: also the words of the language's layers
+    (dictionaries/layers/xx_*/lexicon.tsv: its Wikipedia), for a language whose own text is too small to show its word
+    families: with Slovak's 20,000 words of text the selection left out seven in ten of the words a neutral text missed and
+    the spelling dictionary had (docs/PREDICCIO.md, 2026-12-04). Only a filter: the forms kept are still the dictionary's."""
+    import glob
     beginnings = set()
-    for name in KNOWN_WORDS:
-        with open(name.format(tag=tag), encoding="utf-8") as lines:
+    names = [name.format(tag=tag) for name in KNOWN_WORDS] + (sorted(glob.glob(f"dictionaries/layers/{tag}_*/lexicon.tsv")) if layers else [])
+    for name in names:
+        with open(name, encoding="utf-8") as lines:
             for line in lines:
                 if "\t" in line and not line.startswith("#"):
                     folded = fold(line.split("\t")[0])
@@ -161,7 +190,7 @@ def is_word(form, apostrophe):
 def forms_of(tag, dic_path, aff_path):
     settings = LANGUAGES[tag]
     selection = settings.get("select")
-    beginnings = known_beginnings(tag) if selection else None
+    beginnings = known_beginnings(tag, settings.get("layers", False)) if selection else None
     apostrophe = settings.get("apostrophe", False)
     kept, total = set(), 0
     for form in all_forms(dic_path, aff_path, settings):
@@ -194,6 +223,13 @@ def aragonese_rule(word, rule):
     return True
 
 
+def latvian_rule(word, rule):
+    """Not the vocative of the nouns in -s and -š, which is the bare stem (lv_LV labels the rule "is:vpv"): "aerosol", "afiks",
+    "pārskaitījum" are what is left of aerosols, afikss and pārskaitījums when the last letter is not typed, and as words they
+    would never be corrected. The ones people write (draug, kung) are words the text shows."""
+    return not (rule.flag == "O" and not rule.add and rule.strip in ("s", "š"))
+
+
 MPL = """# This file is available under the Mozilla Public License Version 1.1 (the "License"); you may not use this file except in
 # compliance with the License. You may obtain a copy of the License at http://www.mozilla.org/MPL/
 # Software distributed under the License is distributed on an "AS IS" basis, WITHOUT WARRANTY OF ANY KIND, either express
@@ -205,6 +241,7 @@ SELECTED = "# Changes by AGK (2026-11-05): the affix rules applied to give plain
 LGPL = ("# This list is free software under the GNU Lesser General Public License (version {}); WITHOUT ANY WARRANTY.\n"
         "# The original files, their licence and this script: https://github.com/jumberties/agk-wordlists\n")
 SELECTED_22 = "# Changes by AGK (2026-11-22): the affix rules applied to give plain forms, and only part of them kept, as described in tools/import-hunspell.py.\n"
+SELECTED_12 = "# Changes by AGK (2026-12-04): the affix rules applied to give plain forms, and only part of them kept, as described in tools/import-hunspell.py.\n"
 LANGUAGES = {
     "el": {
         # Forms of up to [0] letters, and the rest with a known beginning of at least [2] letters, but for the last [1].
@@ -276,6 +313,41 @@ LANGUAGES = {
         "header": "# Croatian word forms selected from hr_HR (Hunspell; Denis Lacković, 2003, and the maintainers of\n"
             "# https://github.com/krunose/hr-hunspell), by tools/import-hunspell.py: a modified version. Its README says LGPL/SISSL.\n"
             + LGPL.format("2.1") + SELECTED_22,
+    },
+    # Slovak, Latvian, Estonian and Bulgarian (2026-12-04). The numbers of "select" are the neighbours' (Croatian, Lithuanian,
+    # Russian; Estonian's endings are longer), still to be measured against each language's held-out text.
+    "sk": {
+        # ne- goes on verbs in one word (nemám, neviem), so the prefixes stay: the selection keeps the ones the text shows.
+        "select": (6, 1, 5),
+        "layers": True,   # its text is small: the word families its Wikipedia layer shows count too (known_beginnings)
+        "header": "# Slovak word forms selected from hunspell-sk 2.4.9 of 2026-09-25 (sk-spell, https://github.com/sk-spell/hunspell-sk, maintained\n"
+            "# by Zdenko Podobný), by tools/import-hunspell.py: a Modification of its sk_SK.dic and sk_SK.aff. Offered under the GNU GPL 2,\n"
+            "# the GNU LGPL 2.1 or the MPL 1.1; used under the last.\n" + MPL + SOURCE + SELECTED_12,
+    },
+    "lv": {
+        "select": (6, 1, 5),
+        "keep": latvian_rule,
+        "layers": True,   # its text is small: the word families its Wikipedia layer shows count too (known_beginnings)
+        "header": "# Latvian word forms selected from lv_LV 1.4.0 (Hunspell; Copyright (C) 2002-2020 Janis Eisaks, http://dict.dv.lv), by\n"
+            "# tools/import-hunspell.py: a modified version.\n" + LGPL.format("2.1 or later") + SELECTED_12,
+    },
+    "et": {
+        "select": (6, 2, 5),
+        "layers": True,   # its text is small: the word families its Wikipedia layer shows count too (known_beginnings)
+        "header": "# Estonian word forms selected from et_EE (the OpenOffice.org spelling dictionary adapted to MySpell by Jaak Pruulmann, under\n"
+            "# the GNU LGPL, from the word list of the Institute of the Estonian Language, EKI), by tools/import-hunspell.py: a modified\n"
+            "# version, without its compounds. The licence agreement of EKI's software, which allows any use and must stay unaltered\n"
+            "# with every copy, is in README_et_EE.txt, next to the original files and in docs/licenses.\n"
+            "# This list is free software under the GNU Lesser General Public License (its author names no version); WITHOUT ANY WARRANTY.\n"
+            "# The original files, their licences and this script: https://github.com/jumberties/agk-wordlists\n" + SELECTED_12,
+    },
+    "bg": {
+        "select": (6, 1, 5),
+        "layers": True,   # its own text is mostly parliament: the word families its Wikipedia layer shows count too
+        "header": "# Bulgarian word forms selected from OOo-spell-bg 4.3 of the bgOffice project (Hunspell; Copyright (C) 2001-2010 Radostin\n"
+            "# Radnev, http://bgoffice.sourceforge.net), by tools/import-hunspell.py: a Modification of its bg_BG.dic and bg_BG.aff. Offered\n"
+            "# under the GNU GPL 2 or later, the GNU LGPL 2.1 or later or the MPL 1.1; used under the last.\n" + MPL + SOURCE +
+            "# Changes by AGK (2026-12-04): as below, and converted from Windows-1251 to UTF-8.\n" + SELECTED_12,
     },
     "ru": {
         "select": (6, 1, 5),

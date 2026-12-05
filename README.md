@@ -14,12 +14,17 @@ The rest of the keyboard and its other dictionaries are not part of this reposit
 | Swedish | [`lists/wordlist_sv.txt`](lists/wordlist_sv.txt) | 270,000 | SFOL 2.42, in the form list of [ordfinnare.se](https://ordfinnare.se/sa-funkar-ordlistan/) | Göran Andersson | LGPL 3 |
 | Serbian | [`lists/wordlist_sr.txt`](lists/wordlist_sr.txt) | 258,836 | Serbian spelling dictionary of LibreOffice, sr-Latn (2019-04-19) | Milutin Smiljanić | LGPL 3 or later |
 | Croatian | [`lists/wordlist_hr.txt`](lists/wordlist_hr.txt) | 191,014 | hr_HR of [krunose/hr-hunspell](https://github.com/krunose/hr-hunspell) (November 2026) | Denis Lacković and the maintainers | LGPL |
+| Slovak | [`lists/wordlist_sk.txt`](lists/wordlist_sk.txt) | 353,121 | hunspell-sk 2.4.9 (25/09/2026) of [sk-spell](https://github.com/sk-spell/hunspell-sk) | sk-spell, maintained by Zdenko Podobný | MPL 1.1 |
+| Latvian | [`lists/wordlist_lv.txt`](lists/wordlist_lv.txt) | 284,784 | lv_LV 1.4.0 (2020), [dict.dv.lv](http://dict.dv.lv) | Janis Eisaks | LGPL 2.1 or later |
+| Bulgarian | [`lists/wordlist_bg.txt`](lists/wordlist_bg.txt) | 220,853 | OOo-spell-bg 4.3 (2010) of the [bgOffice](http://bgoffice.sourceforge.net) project | Radostin Radnev | MPL 1.1 |
+| Estonian | [`lists/wordlist_et.txt`](lists/wordlist_et.txt) | 845,082 | et_EE of LibreOffice (2008), on the word list of the Institute of the Estonian Language (EKI) | Jaak Pruulmann; EKI | LGPL, with EKI's licence agreement |
 
 Each original offers its licence or a choice of them, see its README or LICENSE in [`sources/`](sources/). The modified lists keep the licence shown above and
 come without warranty. [`tools/import-ranked.py`](tools/import-ranked.py) is under the LGPL 3 ([`licenses/LGPL-3.0.txt`](licenses/LGPL-3.0.txt), with
 [`licenses/GPL-3.0.txt`](licenses/GPL-3.0.txt)), like the Swedish list it makes; [`tools/import-hunspell.py`](tools/import-hunspell.py) is under the
-MPL 1.1 ([`licenses/MPL-1.1.txt`](licenses/MPL-1.1.txt)). The Serbian and Croatian lists are expanded from the Hunspell files in [`sources/`](sources/)
-by `tools/import-hunspell.py` and keep the LGPL.
+MPL 1.1 ([`licenses/MPL-1.1.txt`](licenses/MPL-1.1.txt)). The Serbian, Croatian, Latvian and Estonian lists are expanded from the Hunspell files in [`sources/`](sources/)
+by `tools/import-hunspell.py` and keep the LGPL. The Estonian list also keeps the licence agreement of EKI's software, which allows any use
+(also selling) provided the agreement stays unaltered with every copy: it is in [`sources/et_EE/README_et_EE.txt`](sources/et_EE/README_et_EE.txt).
 
 ## Aragonese, from the Aragonario
 
@@ -38,6 +43,12 @@ not followed. The settings of each language are in `LANGUAGES` in the script.
   Verbs in -car and -zar take the rules M and S instead of A (busqué, not buscé).
 * **Romanian:** productive prefixes not applied (ne-, re-).
 * **Ukrainian:** the typographic apostrophe becomes the straight one.
+* **Bulgarian (2026-12-05):** from the original OOo-spell-bg 4.3 package, whose `Copyright` file offers GPL 2+, LGPL 2.1+ or MPL 1.1 (LibreOffice's
+  copy carries only the GPL text); converted from Windows-1251 to UTF-8; word families as for Slovak.
+* **Slovak, Latvian and Estonian (2026-12-04):** the word families come from the keyboard's text and also from its Wikipedia counts (`"layers": True`),
+  as their own text is small. Morphological fields after an entry are not read as flags; a suffix and a prefix marked `CIRCUMFIX` go only together
+  (Latvian «jā-» + the debitive, Slovak «naj-» + the superlative). Slovak: words marked `NOSUGGEST` (vulgar) left out. Latvian: the vocative of the
+  nouns in -s and -š, which is the bare stem, left out. Estonian: compounds are not expanded (the keyboard reads them as two known words).
 * **Swedish:** 270,000 of the 667,385 forms: first the word families the keyboard's text shows, then the rest by length, and last the forms in -s of another form, mostly genitives.
 
 ## Checksums of the originals
@@ -52,4 +63,12 @@ not followed. The settings of each language are in `LANGUAGES` in the script.
 | `sources/ro_RO/ro_RO.aff` | `0c83a02f0ac5202c068e60e1aef5ce99e13d7f6c92ae8e68ca8b9e06829edfd1` |
 | `sources/uk_UA/uk_UA.dic` | `2e5a9e67be63bdb089b3459addb5d71113319d13768e277bcae20f3cc1ad5a93` |
 | `sources/uk_UA/uk_UA.aff` | `2219dd15e9802adebc45722c60943b1472640260491af38dd3e43b07e75585e6` |
+| `sources/sk_SK/sk_SK.dic` | `224d14bfd4088e36ab5a4b40808a5786eaaa6be22b3c5f0fbf4b7b279fea2152` |
+| `sources/sk_SK/sk_SK.aff` | `7170b067475451eeb7d3667efb7329dc0384235fe8484aafeb251c3cb08a5931` |
+| `sources/lv_LV/lv_LV.dic` | `bf7d054e28bc5e44df19410f3ed9d5fd8d6a4d8c051676650388c4e8d65c3148` |
+| `sources/lv_LV/lv_LV.aff` | `a11f646c6905d6c96f3218ada4a6cf84129c9e6169720ac1a17f1707940a2890` |
+| `sources/et_EE/et_EE.dic` | `cd1378434aefeaa8a31f49369dbf71caf4e6340badb5c2cf7a55820933ed4f13` |
+| `sources/et_EE/et_EE.aff` | `2fa53b7853762ec8c63ffa14b2d96d23433e3f2c2d3d218ad7c2461673099f95` |
+| `sources/bg_BG/bg_BG.dic` | `c1d403ecf6588c3e23f9b57db2f905fda035e17c115d05736e1ce02ea17dacee` |
+| `sources/bg_BG/bg_BG.aff` | `8c068e82c939f1bd138195de393c9dcc5e5401f8003fc1faf80f5e82da28ef3f` |
 | `sources/sv_SE/ordlista-sv.txt` | `a306590d572ea8146da59a1299df90b830c687f6760ccaab66a9bb9ae6bb475b` |
