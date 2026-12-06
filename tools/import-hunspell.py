@@ -129,6 +129,7 @@ def all_forms(dic_path, aff_path, settings):
     if settings.get("no_prefixes"):
         affixes.prefixes = {}
     skip, respell, keep = settings.get("skip", ()), settings.get("respell", ()), settings.get("keep")
+    drop = settings.get("drop")    # forms not to give, as a pattern (the Armenian "եւ" spelling of "և")
     with open(dic_path, encoding=affixes.encoding) as lines:
         next(lines)
         for line in lines:
@@ -138,6 +139,8 @@ def all_forms(dic_path, aff_path, settings):
             if not line or line.startswith("#"):
                 continue
             word, _, text = line.partition("/")
+            if not word:
+                continue     # a line with flags and no word (HySpell has one)
             for ending, general, spelled in respell:
                 if word.endswith(ending):
                     text = text.replace(general, spelled)
@@ -151,7 +154,9 @@ def all_forms(dic_path, aff_path, settings):
                 continue
             # The plural of a name is not worth a form: Fernández, not Fernándezs.
             for form in ({word} if word[0].isupper() else expand(word, flags, affixes, skip, keep)):
-                yield unicodedata.normalize("NFC", form)
+                form = unicodedata.normalize("NFC", form)
+                if not (drop and drop.search(form)):
+                    yield form
 
 
 # "po:noun", "st:stem", "is:plural"…: a field of two letters, a colon and its value, at the end of a .dic line.
@@ -348,6 +353,43 @@ LANGUAGES = {
             "# Radnev, http://bgoffice.sourceforge.net), by tools/import-hunspell.py: a Modification of its bg_BG.dic and bg_BG.aff. Offered\n"
             "# under the GNU GPL 2 or later, the GNU LGPL 2.1 or later or the MPL 1.1; used under the last.\n" + MPL + SOURCE +
             "# Changes by AGK (2026-12-04): as below, and converted from Windows-1251 to UTF-8.\n" + SELECTED_12,
+    },
+    # Belarusian (2026-12-05): its README offers CC BY-SA 4.0 or LGPLv3 and the .aff header says only CC BY-SA; its author confirmed
+    # by mail that it may be used under the LGPLv3 (agk-corpus/noticies/permisos-2026-12-05).
+    "be": {
+        "select": (6, 1, 5),
+        "apostrophe": True,   # сям'я, п'яць, аб'ява
+        "layers": True,   # its own text is mostly news and Wikipedia sentences: the word families its Wikipedia layer shows count too
+        "header": "# Belarusian word forms selected from be_BY (be-official.dic and be-official.aff, the Belarusian spellchecker dictionary for\n"
+            "# the official orthography of 2008, based on the Belarusian Grammar Database, https://bnkorpus.info/grammar.html, by Aleś\n"
+            "# Bułojčyk and Uładzimir Koščanka; the copy of LibreOffice of 2023-09), by tools/import-hunspell.py: a modified version.\n"
+            "# Offered under CC BY-SA 4.0 or LGPLv3 (README_be_BY.txt); used under the LGPLv3, as its author confirmed on 2026-12-05.\n"
+            + LGPL.format("3") + SELECTED_12.replace("2026-12-04", "2026-12-05"),
+    },
+    # Armenian and Georgian (2026-12-05).
+    "hy": {
+        "select": (6, 1, 5),
+        "layers": True,   # its own text is mostly Wikipedia sentences and Tatoeba: the word families its Wikipedia layer shows count too
+        # The reformed spelling writes the ligature և; HySpell also lists the two-letter "եւ" of the classical one (ագեւոր next to
+        # ագևոր), and some forms with the apostrophe ՚ of the spoken language (կ՚ասեմ).
+        "drop": re.compile(r"եւ|Եւ|՚"),
+        "header": "# Armenian word forms selected from HySpell 3.0.1, reformed orthography (Dictionaries/Dictr/hy-r.dic and hy-r.aff;\n"
+            "# https://github.com/hyspell/HySpell_3.0.1), by tools/import-hunspell.py: a modified version, without the forms written with\n"
+            "# «եւ» for «և» or with the apostrophe ՚. Its licence, with the author's memo, which must go with every copy:\n" + '# AUTHOR\'S MEMO AND MIT LICENSE STATEMENT\n# ///////////////////////////////////////\n# Author: Haro Mherian, Ph.D. Mathematics, Computer Sciences, Linguistics, etc.\n# This software was originally created in 2008. Being the only linguistically complete Armenian spell-checker\n# tool (in both Classical and Reformed Orthographies), it was commercially available under "HySpell Armenian\n# Spell-Checker" name until June 2017. It was then made open source in order to promote software development\n# in the direction and advancement of the Armenian language.\n# For further information, as well as, further linguistic tools, please contact: www.hyspell.com\n# Copyright (c) 2017 hyspell.com\n# Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated\n# documentation files (the "Software"), to deal in the Software without restriction, including without limitation\n# the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software,\n# and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n# The above copyright notice, along with author\'s memo, and permission notice shall be included in all copies\n# or substantial portions of the Software.\n# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED\n# TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL\n# THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF\n# CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER\n# DEALINGS IN THE SOFTWARE.\n' + SELECTED_12.replace("2026-12-04", "2026-12-05"),
+    },
+    "ka": {
+        "select": (6, 1, 5),
+        "layers": True,
+        "header": "# Georgian word forms selected from ka_GE.spell 0.1 (Gabriel Margiani, https://github.com/gamag/ka_GE.spell; the Firefox\n"
+            "# dictionary ka-GE 0.1.0.0.2), made from word lists by Dato Bumbeishvili (https://github.com/bumbeishvili/GeoWordsDatabase, MIT\n"
+            "# License) and Kevin Scannell (Crúbadán, http://crubadan.org/, CC BY 4.0), by tools/import-hunspell.py: a modified version.\n"
+            "# Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation\n"
+            "# files (the Software), to deal in the Software without restriction, including without limitation the rights to use, copy,\n"
+            "# modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the\n"
+            "# Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice\n"
+            "# shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED «AS IS», WITHOUT\n"
+            "# WARRANTY OF ANY KIND. Part of its words: Crúbadán language dataset by Kevin Scannell, CC BY 4.0,\n"
+            "# https://creativecommons.org/licenses/by/4.0/\n" + SELECTED_12.replace("2026-12-04", "2026-12-05"),
     },
     "ru": {
         "select": (6, 1, 5),

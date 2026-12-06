@@ -18,11 +18,12 @@ The rest of the keyboard and its other dictionaries are not part of this reposit
 | Latvian | [`lists/wordlist_lv.txt`](lists/wordlist_lv.txt) | 284,784 | lv_LV 1.4.0 (2020), [dict.dv.lv](http://dict.dv.lv) | Janis Eisaks | LGPL 2.1 or later |
 | Bulgarian | [`lists/wordlist_bg.txt`](lists/wordlist_bg.txt) | 220,853 | OOo-spell-bg 4.3 (2010) of the [bgOffice](http://bgoffice.sourceforge.net) project | Radostin Radnev | MPL 1.1 |
 | Estonian | [`lists/wordlist_et.txt`](lists/wordlist_et.txt) | 845,082 | et_EE of LibreOffice (2008), on the word list of the Institute of the Estonian Language (EKI) | Jaak Pruulmann; EKI | LGPL, with EKI's licence agreement |
+| Belarusian | [`lists/wordlist_be.txt`](lists/wordlist_be.txt) | 309,583 | be_BY of LibreOffice (2023-09), official orthography of 2008, from the [Belarusian Grammar Database](https://github.com/Belarus/GrammarDB) | Aleś Bułojčyk, Uładzimir Koščanka | LGPL 3 (confirmed by its author, [`sources/be_BY/LICENCE-CHOSEN.md`](sources/be_BY/LICENCE-CHOSEN.md)) |
 
 Each original offers its licence or a choice of them, see its README or LICENSE in [`sources/`](sources/). The modified lists keep the licence shown above and
 come without warranty. [`tools/import-ranked.py`](tools/import-ranked.py) is under the LGPL 3 ([`licenses/LGPL-3.0.txt`](licenses/LGPL-3.0.txt), with
 [`licenses/GPL-3.0.txt`](licenses/GPL-3.0.txt)), like the Swedish list it makes; [`tools/import-hunspell.py`](tools/import-hunspell.py) is under the
-MPL 1.1 ([`licenses/MPL-1.1.txt`](licenses/MPL-1.1.txt)). The Serbian, Croatian, Latvian and Estonian lists are expanded from the Hunspell files in [`sources/`](sources/)
+MPL 1.1 ([`licenses/MPL-1.1.txt`](licenses/MPL-1.1.txt)). The Serbian, Croatian, Latvian, Estonian and Belarusian lists are expanded from the Hunspell files in [`sources/`](sources/)
 by `tools/import-hunspell.py` and keep the LGPL. The Estonian list also keeps the licence agreement of EKI's software, which allows any use
 (also selling) provided the agreement stays unaltered with every copy: it is in [`sources/et_EE/README_et_EE.txt`](sources/et_EE/README_et_EE.txt).
 
@@ -43,6 +44,7 @@ not followed. The settings of each language are in `LANGUAGES` in the script.
   Verbs in -car and -zar take the rules M and S instead of A (busqué, not buscé).
 * **Romanian:** productive prefixes not applied (ne-, re-).
 * **Ukrainian:** the typographic apostrophe becomes the straight one.
+* **Belarusian (2026-12-06):** from be_BY of LibreOffice; forms with the apostrophe kept (сям'я, аб'ява); word families as for Slovak.
 * **Bulgarian (2026-12-05):** from the original OOo-spell-bg 4.3 package, whose `Copyright` file offers GPL 2+, LGPL 2.1+ or MPL 1.1 (LibreOffice's
   copy carries only the GPL text); converted from Windows-1251 to UTF-8; word families as for Slovak.
 * **Slovak, Latvian and Estonian (2026-12-04):** the word families come from the keyboard's text and also from its Wikipedia counts (`"layers": True`),
@@ -71,4 +73,6 @@ not followed. The settings of each language are in `LANGUAGES` in the script.
 | `sources/et_EE/et_EE.aff` | `2fa53b7853762ec8c63ffa14b2d96d23433e3f2c2d3d218ad7c2461673099f95` |
 | `sources/bg_BG/bg_BG.dic` | `c1d403ecf6588c3e23f9b57db2f905fda035e17c115d05736e1ce02ea17dacee` |
 | `sources/bg_BG/bg_BG.aff` | `8c068e82c939f1bd138195de393c9dcc5e5401f8003fc1faf80f5e82da28ef3f` |
+| `sources/be_BY/be-official.dic` | `86237db80ddf5dc68d4319abed4de709a2096835042b332cf323207c13e869cd` |
+| `sources/be_BY/be-official.aff` | `0a7f8246a352e7eea61f88d44a200a277a8a5dd5b06f1d7725f16138d1b751c1` |
 | `sources/sv_SE/ordlista-sv.txt` | `a306590d572ea8146da59a1299df90b830c687f6760ccaab66a9bb9ae6bb475b` |
