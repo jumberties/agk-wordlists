@@ -7,7 +7,7 @@ The rest of the keyboard and its other dictionaries are not part of this reposit
 
 | Language | List | Forms | Original | Authors | Licence chosen |
 |---|---|--:|---|---|---|
-| Greek | [`lists/wordlist_el.txt`](lists/wordlist_el.txt) | 278,497 | el_GR 0.9 (14/03/2015) | Steve Stavropoulos, Evripidis Papakostas and contributors | MPL 1.1 |
+| Greek | [`lists/wordlist_el.txt`](lists/wordlist_el.txt) | 824,018 | el_GR 0.9 (14/03/2015) | Steve Stavropoulos, Evripidis Papakostas and contributors | MPL 1.1 |
 | Aragonese | [`lists/wordlist_an.txt`](lists/wordlist_an.txt) | 489,653 | an_ES 1.1.0 (22/11/2026; until 2026-12-03, 0.3.0) | Santiago Paricio, Juan Pablo Martínez | MPL 1.1 |
 | Romanian | [`lists/wordlist_ro.txt`](lists/wordlist_ro.txt) | 212,170 | RoSpell 3.3.10 | Rospell Team | MPL 1.1 |
 | Ukrainian | [`lists/wordlist_uk.txt`](lists/wordlist_uk.txt) | 322,129 | uk_UA of LibreOffice, based on dict_uk | Andriy Rysin | MPL 1.1 |
@@ -34,12 +34,13 @@ by `tools/import-hunspell.py` and keep the LGPL. The Estonian list also keeps th
 
 ## What was changed
 
-All the forms of a large dictionary would not fit in a phone's memory (all the Greek ones take about 98 MB), so most lists keep only part of them: short forms, and
-longer ones whose word family the keyboard's own text shows. That step needs the keyboard's word counts, so the lists here are the reference. In every list: rules
+Most lists keep only part of the forms of a large dictionary: short forms, and longer ones whose word family the keyboard's own
+text shows. The rule comes from when every form took memory on the phone (all the Greek ones, about 98 MB). That step needs the keyboard's word counts, so the lists here are the reference. In every list: rules
 applied to give plain forms; left out, forms with a hyphen, entries that are not words (3xl.net), abbreviations and the plurals of proper names; continuation classes
 not followed. The settings of each language are in `LANGUAGES` in the script.
 
-* **Greek:** the `.dic` already lists every form. Converted to UTF-8; forms with two accents left out.
+* **Greek:** the `.dic` already lists every form. Converted to UTF-8; forms with two accents left out. Since 2026-12-08 all the other
+  forms are kept (before, 278,497 of them: those of up to 8 letters and the longer ones of known word families).
 * **Aragonese:** all forms kept, except diminutives and most feminines made from a consonant, which a spell checker can accept but a keyboard would suggest.
   Verbs in -car and -zar take the rules M and S instead of A (busqué, not buscé).
 * **Romanian:** productive prefixes not applied (ne-, re-).

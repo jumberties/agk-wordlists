@@ -7,8 +7,10 @@ conditions and cross products, and the flags of words that are not valid on thei
 followed: they only give pronouns, which the keyboard builds by itself, and a diminutive of a diminutive. Forms with a
 hyphen are left out too (see core/Enclitics.kt and the elisions of core/Language.kt).
 
-All the forms of a large dictionary would not fit in a phone's memory (829,000 Greek forms take 98 MB), so [select]
-keeps the short ones and the longer ones whose word family the shipped text or the project's lists show.
+A language with "select" keeps the short forms and the longer ones whose word family the shipped text or the project's
+lists show: the rule comes from when every form took memory on the phone (829,000 Greek forms, 98 MB). Since the
+dictionaries are compiled files read in place, what a form costs is its room in the file, and Greek keeps them all
+(2026-12-08, docs/PREDICCIO.md §85: 0.6 points more words right for 5 MB). The other languages are not measured yet.
 """
 import re
 import sys
@@ -249,13 +251,14 @@ SELECTED_22 = "# Changes by AGK (2026-11-22): the affix rules applied to give pl
 SELECTED_12 = "# Changes by AGK (2026-12-04): the affix rules applied to give plain forms, and only part of them kept, as described in tools/import-hunspell.py.\n"
 LANGUAGES = {
     "el": {
-        # Forms of up to [0] letters, and the rest with a known beginning of at least [2] letters, but for the last [1].
-        "select": (8, 4, 5),
+        # No "select" since 2026-12-08: all the forms. In the others it is: forms of up to [0] letters, and the rest with a
+        # known beginning of at least [2] letters, but for the last [1].
         # περίβλημά, only before a pronoun.
         "one_accent": True,
-        "header": "# Greek word forms selected from el_GR 0.9 (Hunspell), by tools/import-hunspell.py: a Modification of its el_GR.dic.\n" + MPL +
+        "header": "# Greek word forms from el_GR 0.9 (Hunspell), by tools/import-hunspell.py: a Modification of its el_GR.dic.\n" + MPL +
             "# Original authors: Steve Stavropoulos, Evripidis Papakostas and the contributors in README_el_GR.txt.\n" + SOURCE +
-            "# Changes by AGK (2026-11-04): forms left out as described in tools/import-hunspell.py, converted to UTF-8.\n",
+            "# Changes by AGK (2026-12-08; a shorter selection from 2026-11-04): the forms with two accents, the abbreviations in\n"
+            "# capitals and what is not a word left out, as described in tools/import-hunspell.py; converted to UTF-8.\n",
     },
     "an": {
         # C, D: pronouns after the verb. E, F, V: elided before or after a word.
