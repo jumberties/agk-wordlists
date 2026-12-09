@@ -10,7 +10,9 @@ hyphen are left out too (see core/Enclitics.kt and the elisions of core/Language
 A language with "select" keeps the short forms and the longer ones whose word family the shipped text or the project's
 lists show: the rule comes from when every form took memory on the phone (829,000 Greek forms, 98 MB). Since the
 dictionaries are compiled files read in place, what a form costs is its room in the file, and Greek keeps them all
-(2026-12-08, docs/PREDICCIO.md §85: 0.6 points more words right for 5 MB). The other languages are not measured yet.
+(2026-12-08, docs/PREDICCIO.md §85: 0.6 points more words right for 5 MB). The same day the other fifteen were measured
+(§88): all the forms where the file stays moderate, a wider selection where all of them cost 19 to 31 MB (Ukrainian,
+Lithuanian, Slovak), and the old one where more forms gave nothing (Estonian, Armenian).
 """
 import re
 import sys
@@ -208,7 +210,9 @@ def forms_of(tag, dic_path, aff_path):
         if selection:
             folded = fold(form)
             short, ending, minimum = selection
-            if len(folded) > short and (len(folded) - ending < minimum or folded[:len(folded) - ending] not in beginnings):
+            # The beginning looked at is never shorter than [minimum] letters. Until 2026-12-08 a form too short for one was
+            # left out, and with (8, 5, 5) that was every form of 9 letters («перекладу»), forms the old (5, 2, 5) had kept.
+            if len(folded) > short and folded[:max(minimum, len(folded) - ending)] not in beginnings:
                 continue
         kept.add(form)
     return kept, total
@@ -249,10 +253,12 @@ LGPL = ("# This list is free software under the GNU Lesser General Public Licens
         "# The original files, their licence and this script: https://github.com/jumberties/agk-wordlists\n")
 SELECTED_22 = "# Changes by AGK (2026-11-22): the affix rules applied to give plain forms, and only part of them kept, as described in tools/import-hunspell.py.\n"
 SELECTED_12 = "# Changes by AGK (2026-12-04): the affix rules applied to give plain forms, and only part of them kept, as described in tools/import-hunspell.py.\n"
+ALL_FORMS = "# Changes by AGK (2026-12-08; only a selection of the forms until then): the affix rules applied to give plain forms, and what is not a word left out, as described in tools/import-hunspell.py.\n"
+WIDER = "# Changes by AGK (2026-12-08; a shorter selection until then): the affix rules applied to give plain forms, and only part of them kept, as described in tools/import-hunspell.py.\n"
 LANGUAGES = {
     "el": {
         # No "select" since 2026-12-08: all the forms. In the others it is: forms of up to [0] letters, and the rest with a
-        # known beginning of at least [2] letters, but for the last [1].
+        # known beginning: the form but for its last [1] letters, and never fewer than [2].
         # περίβλημά, only before a pronoun.
         "one_accent": True,
         "header": "# Greek word forms from el_GR 0.9 (Hunspell), by tools/import-hunspell.py: a Modification of its el_GR.dic.\n" + MPL +
@@ -273,71 +279,65 @@ LANGUAGES = {
             "# -car and -zar with the rules M and S instead of A.\n",
     },
     "ro": {
-        "select": (7, 2, 5),
         "no_prefixes": True,
-        "header": "# Romanian word forms selected from RoSpell 3.3.10 (Hunspell), by tools/import-hunspell.py: a Modification of its ro_RO.dic and ro_RO.aff.\n" + MPL +
-            "# Copyright (C) 2005-2013 Rospell Team, http://rospell.sourceforge.net. See README_EN.txt.\n" + SOURCE + SELECTED,
+        "header": "# Romanian word forms from RoSpell 3.3.10 (Hunspell), by tools/import-hunspell.py: a Modification of its ro_RO.dic and ro_RO.aff.\n" + MPL +
+            "# Copyright (C) 2005-2013 Rospell Team, http://rospell.sourceforge.net. See README_EN.txt.\n" + SOURCE + ALL_FORMS,
     },
     "uk": {
-        "select": (5, 2, 5),
+        "select": (8, 5, 5),  # (5, 2, 5) until 2026-12-08
         "apostrophe": True,
         "header": "# Ukrainian word forms selected from the uk_UA dictionary of LibreOffice, based on dict_uk (Hunspell), by tools/import-hunspell.py: a Modification.\n" + MPL +
-            "# Original package: Andriy Rysin, 2007-2017, https://github.com/brown-uk/dict_uk. See README_uk_UA.txt.\n" + SOURCE + SELECTED,
+            "# Original package: Andriy Rysin, 2007-2017, https://github.com/brown-uk/dict_uk. See README_uk_UA.txt.\n" + SOURCE + WIDER,
     },
     "pl": {
-        "select": (5, 2, 5),
         "no_prefixes": True,
-        "header": "# Polish word forms selected from the sjp.pl spelling dictionary, 2026-05-11 (Hunspell), by tools/import-hunspell.py.\n"
+        "header": "# Polish word forms from the sjp.pl spelling dictionary, 2026-05-11 (Hunspell), by tools/import-hunspell.py.\n"
             "# Used under the Creative Commons Attribution 4.0 International licence, https://creativecommons.org/licenses/by/4.0/\n"
-            "# Source: https://sjp.pl/sl/en/ See README_pl_PL.txt.\n" + SELECTED,
+            "# Source: https://sjp.pl/sl/en/ See README_pl_PL.txt.\n" + ALL_FORMS,
     },
     "nl": {
-        "select": (6, 3, 5),
         "apostrophe": True,
-        "header": "# Dutch word forms selected from the OpenTaal spelling dictionary (Hunspell), by tools/import-hunspell.py.\n"
+        "header": "# Dutch word forms from the OpenTaal spelling dictionary (Hunspell), by tools/import-hunspell.py.\n"
             "# Used under the Creative Commons Attribution 3.0 Unported licence, https://creativecommons.org/licenses/by/3.0/\n"
-            "# Creator: OpenTaal, https://opentaal.org. Source: https://github.com/OpenTaal/opentaal-hunspell See LICENSE.txt.\n" + SELECTED,
+            "# Creator: OpenTaal, https://opentaal.org. Source: https://github.com/OpenTaal/opentaal-hunspell See LICENSE.txt.\n" + ALL_FORMS,
     },
     "lt": {
         # The verb prefixes (ne-, be-, iš-, pri-…) on every form give 36 million: only the plain forms, the prefixed ones the text shows.
-        "select": (6, 1, 5),
+        "select": (8, 5, 5),  # (6, 1, 5) until 2026-12-08
         "no_prefixes": True,
         "header": "# Lithuanian word forms selected from ispell-lt (Hunspell lt_LT of LibreOffice), by tools/import-hunspell.py: a modified version.\n"
             "# Copyright (c) 2000-2020, Albertas Agejevas and contributors. All rights reserved. Used under its BSD-style licence:\n"
             "# redistributions must retain this notice, the conditions and the disclaimer, which are in COPYING next to the original files.\n"
             "# THIS SOFTWARE IS PROVIDED BY COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES ARE DISCLAIMED.\n" +
-            "# Changes by AGK (2026-11-15): the suffix rules applied to give plain forms, without the prefixes, and only part of them kept, as\n"
+            "# Changes by AGK (2026-11-15; a wider selection since 2026-12-08): the suffix rules applied to give plain forms, without the prefixes, and only part of them kept, as\n"
             "# described in tools/import-hunspell.py.\n",
     },
     # Serbian and Croatian (2026-11-22). The Serbian list is the Latin one of the package (sr-Latn), Ekavian and Ijekavian.
     "sr": {
-        "select": (6, 1, 5),
-        "header": "# Serbian word forms selected from the Serbian spelling dictionary of LibreOffice by Milutin Smiljanić, sr-Latn.dic and\n"
+        "header": "# Serbian word forms from the Serbian spelling dictionary of LibreOffice by Milutin Smiljanić, sr-Latn.dic and\n"
             "# sr-Latn.aff (Hunspell), by tools/import-hunspell.py: a modified version. Offered under the GNU LGPL 3 or later, the MPL 2 or\n"
-            "# later or the GNU GPL 3 or later; used under the first.\n" + LGPL.format("3 or later") + SELECTED_22,
+            "# later or the GNU GPL 3 or later; used under the first.\n" + LGPL.format("3 or later") + ALL_FORMS,
     },
     "hr": {
-        "select": (6, 1, 5),
-        "header": "# Croatian word forms selected from hr_HR (Hunspell; Denis Lacković, 2003, and the maintainers of\n"
+        "header": "# Croatian word forms from hr_HR (Hunspell; Denis Lacković, 2003, and the maintainers of\n"
             "# https://github.com/krunose/hr-hunspell), by tools/import-hunspell.py: a modified version. Its README says LGPL/SISSL.\n"
-            + LGPL.format("2.1") + SELECTED_22,
+            + LGPL.format("2.1") + ALL_FORMS,
     },
     # Slovak, Latvian, Estonian and Bulgarian (2026-12-04). The numbers of "select" are the neighbours' (Croatian, Lithuanian,
     # Russian; Estonian's endings are longer), still to be measured against each language's held-out text.
     "sk": {
         # ne- goes on verbs in one word (nemám, neviem), so the prefixes stay: the selection keeps the ones the text shows.
-        "select": (6, 1, 5),
+        "select": (8, 5, 5),  # (6, 1, 5) until 2026-12-08
         "layers": True,   # its text is small: the word families its Wikipedia layer shows count too (known_beginnings)
         "header": "# Slovak word forms selected from hunspell-sk 2.4.9 of 2026-09-25 (sk-spell, https://github.com/sk-spell/hunspell-sk, maintained\n"
             "# by Zdenko Podobný), by tools/import-hunspell.py: a Modification of its sk_SK.dic and sk_SK.aff. Offered under the GNU GPL 2,\n"
-            "# the GNU LGPL 2.1 or the MPL 1.1; used under the last.\n" + MPL + SOURCE + SELECTED_12,
+            "# the GNU LGPL 2.1 or the MPL 1.1; used under the last.\n" + MPL + SOURCE + WIDER,
     },
     "lv": {
-        "select": (6, 1, 5),
         "keep": latvian_rule,
         "layers": True,   # its text is small: the word families its Wikipedia layer shows count too (known_beginnings)
-        "header": "# Latvian word forms selected from lv_LV 1.4.0 (Hunspell; Copyright (C) 2002-2020 Janis Eisaks, http://dict.dv.lv), by\n"
-            "# tools/import-hunspell.py: a modified version.\n" + LGPL.format("2.1 or later") + SELECTED_12,
+        "header": "# Latvian word forms from lv_LV 1.4.0 (Hunspell; Copyright (C) 2002-2020 Janis Eisaks, http://dict.dv.lv), by\n"
+            "# tools/import-hunspell.py: a modified version.\n" + LGPL.format("2.1 or later") + ALL_FORMS,
     },
     "et": {
         "select": (6, 2, 5),
@@ -350,24 +350,22 @@ LANGUAGES = {
             "# The original files, their licences and this script: https://github.com/jumberties/agk-wordlists\n" + SELECTED_12,
     },
     "bg": {
-        "select": (6, 1, 5),
         "layers": True,   # its own text is mostly parliament: the word families its Wikipedia layer shows count too
-        "header": "# Bulgarian word forms selected from OOo-spell-bg 4.3 of the bgOffice project (Hunspell; Copyright (C) 2001-2010 Radostin\n"
+        "header": "# Bulgarian word forms from OOo-spell-bg 4.3 of the bgOffice project (Hunspell; Copyright (C) 2001-2010 Radostin\n"
             "# Radnev, http://bgoffice.sourceforge.net), by tools/import-hunspell.py: a Modification of its bg_BG.dic and bg_BG.aff. Offered\n"
             "# under the GNU GPL 2 or later, the GNU LGPL 2.1 or later or the MPL 1.1; used under the last.\n" + MPL + SOURCE +
-            "# Changes by AGK (2026-12-04): as below, and converted from Windows-1251 to UTF-8.\n" + SELECTED_12,
+            "# Changes by AGK (2026-12-04): as below, and converted from Windows-1251 to UTF-8.\n" + ALL_FORMS,
     },
     # Belarusian (2026-12-05): its README offers CC BY-SA 4.0 or LGPLv3 and the .aff header says only CC BY-SA; its author confirmed
     # by mail that it may be used under the LGPLv3 (agk-corpus/noticies/permisos-2026-12-05).
     "be": {
-        "select": (6, 1, 5),
         "apostrophe": True,   # сям'я, п'яць, аб'ява
         "layers": True,   # its own text is mostly news and Wikipedia sentences: the word families its Wikipedia layer shows count too
-        "header": "# Belarusian word forms selected from be_BY (be-official.dic and be-official.aff, the Belarusian spellchecker dictionary for\n"
+        "header": "# Belarusian word forms from be_BY (be-official.dic and be-official.aff, the Belarusian spellchecker dictionary for\n"
             "# the official orthography of 2008, based on the Belarusian Grammar Database, https://bnkorpus.info/grammar.html, by Aleś\n"
             "# Bułojčyk and Uładzimir Koščanka; the copy of LibreOffice of 2023-09), by tools/import-hunspell.py: a modified version.\n"
             "# Offered under CC BY-SA 4.0 or LGPLv3 (README_be_BY.txt); used under the LGPLv3, as its author confirmed on 2026-12-05.\n"
-            + LGPL.format("3") + SELECTED_12.replace("2026-12-04", "2026-12-05"),
+            + LGPL.format("3") + ALL_FORMS,
     },
     # Armenian and Georgian (2026-12-05).
     "hy": {
@@ -381,9 +379,8 @@ LANGUAGES = {
             "# «եւ» for «և» or with the apostrophe ՚. Its licence, with the author's memo, which must go with every copy:\n" + '# AUTHOR\'S MEMO AND MIT LICENSE STATEMENT\n# ///////////////////////////////////////\n# Author: Haro Mherian, Ph.D. Mathematics, Computer Sciences, Linguistics, etc.\n# This software was originally created in 2008. Being the only linguistically complete Armenian spell-checker\n# tool (in both Classical and Reformed Orthographies), it was commercially available under "HySpell Armenian\n# Spell-Checker" name until June 2017. It was then made open source in order to promote software development\n# in the direction and advancement of the Armenian language.\n# For further information, as well as, further linguistic tools, please contact: www.hyspell.com\n# Copyright (c) 2017 hyspell.com\n# Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated\n# documentation files (the "Software"), to deal in the Software without restriction, including without limitation\n# the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software,\n# and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n# The above copyright notice, along with author\'s memo, and permission notice shall be included in all copies\n# or substantial portions of the Software.\n# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED\n# TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL\n# THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF\n# CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER\n# DEALINGS IN THE SOFTWARE.\n' + SELECTED_12.replace("2026-12-04", "2026-12-05"),
     },
     "ka": {
-        "select": (6, 1, 5),
         "layers": True,
-        "header": "# Georgian word forms selected from ka_GE.spell 0.1 (Gabriel Margiani, https://github.com/gamag/ka_GE.spell; the Firefox\n"
+        "header": "# Georgian word forms from ka_GE.spell 0.1 (Gabriel Margiani, https://github.com/gamag/ka_GE.spell; the Firefox\n"
             "# dictionary ka-GE 0.1.0.0.2), made from word lists by Dato Bumbeishvili (https://github.com/bumbeishvili/GeoWordsDatabase, MIT\n"
             "# License) and Kevin Scannell (Crúbadán, http://crubadan.org/, CC BY 4.0), by tools/import-hunspell.py: a modified version.\n"
             "# Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation\n"
@@ -392,13 +389,12 @@ LANGUAGES = {
             "# Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice\n"
             "# shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED «AS IS», WITHOUT\n"
             "# WARRANTY OF ANY KIND. Part of its words: Crúbadán language dataset by Kevin Scannell, CC BY 4.0,\n"
-            "# https://creativecommons.org/licenses/by/4.0/\n" + SELECTED_12.replace("2026-12-04", "2026-12-05"),
+            "# https://creativecommons.org/licenses/by/4.0/\n" + ALL_FORMS,
     },
     "ru": {
-        "select": (6, 1, 5),
-        "header": "# Russian word forms selected from the dictionary of Alexander I. Lebedev (Hunspell), by tools/import-hunspell.py.\n"
+        "header": "# Russian word forms from the dictionary of Alexander I. Lebedev (Hunspell), by tools/import-hunspell.py.\n"
             "# THIS IS A MODIFIED VERSION. Copyright (c) 1997-2008, Alexander I. Lebedev. All rights reserved.\n"
-            "# Its conditions and disclaimer are in README_ru_RU.txt, next to the original files.\n" + SELECTED,
+            "# Its conditions and disclaimer are in README_ru_RU.txt, next to the original files.\n" + ALL_FORMS,
     },
 }
 

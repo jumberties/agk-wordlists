@@ -9,16 +9,16 @@ The rest of the keyboard and its other dictionaries are not part of this reposit
 |---|---|--:|---|---|---|
 | Greek | [`lists/wordlist_el.txt`](lists/wordlist_el.txt) | 824,018 | el_GR 0.9 (14/03/2015) | Steve Stavropoulos, Evripidis Papakostas and contributors | MPL 1.1 |
 | Aragonese | [`lists/wordlist_an.txt`](lists/wordlist_an.txt) | 489,653 | an_ES 1.1.0 (22/11/2026; until 2026-12-03, 0.3.0) | Santiago Paricio, Juan Pablo Martínez | MPL 1.1 |
-| Romanian | [`lists/wordlist_ro.txt`](lists/wordlist_ro.txt) | 212,170 | RoSpell 3.3.10 | Rospell Team | MPL 1.1 |
-| Ukrainian | [`lists/wordlist_uk.txt`](lists/wordlist_uk.txt) | 322,129 | uk_UA of LibreOffice, based on dict_uk | Andriy Rysin | MPL 1.1 |
+| Romanian | [`lists/wordlist_ro.txt`](lists/wordlist_ro.txt) | 1,020,841 | RoSpell 3.3.10 | Rospell Team | MPL 1.1 |
+| Ukrainian | [`lists/wordlist_uk.txt`](lists/wordlist_uk.txt) | 1,383,990 | uk_UA of LibreOffice, based on dict_uk | Andriy Rysin | MPL 1.1 |
 | Swedish | [`lists/wordlist_sv.txt`](lists/wordlist_sv.txt) | 270,000 | SFOL 2.42, in the form list of [ordfinnare.se](https://ordfinnare.se/sa-funkar-ordlistan/) | Göran Andersson | LGPL 3 |
-| Serbian | [`lists/wordlist_sr.txt`](lists/wordlist_sr.txt) | 258,836 | Serbian spelling dictionary of LibreOffice, sr-Latn (2019-04-19) | Milutin Smiljanić | LGPL 3 or later |
-| Croatian | [`lists/wordlist_hr.txt`](lists/wordlist_hr.txt) | 191,014 | hr_HR of [krunose/hr-hunspell](https://github.com/krunose/hr-hunspell) (November 2026) | Denis Lacković and the maintainers | LGPL |
-| Slovak | [`lists/wordlist_sk.txt`](lists/wordlist_sk.txt) | 353,121 | hunspell-sk 2.4.9 (25/09/2026) of [sk-spell](https://github.com/sk-spell/hunspell-sk) | sk-spell, maintained by Zdenko Podobný | MPL 1.1 |
-| Latvian | [`lists/wordlist_lv.txt`](lists/wordlist_lv.txt) | 284,784 | lv_LV 1.4.0 (2020), [dict.dv.lv](http://dict.dv.lv) | Janis Eisaks | LGPL 2.1 or later |
-| Bulgarian | [`lists/wordlist_bg.txt`](lists/wordlist_bg.txt) | 220,853 | OOo-spell-bg 4.3 (2010) of the [bgOffice](http://bgoffice.sourceforge.net) project | Radostin Radnev | MPL 1.1 |
+| Serbian | [`lists/wordlist_sr.txt`](lists/wordlist_sr.txt) | 2,385,628 | Serbian spelling dictionary of LibreOffice, sr-Latn (2019-04-19) | Milutin Smiljanić | LGPL 3 or later |
+| Croatian | [`lists/wordlist_hr.txt`](lists/wordlist_hr.txt) | 1,017,744 | hr_HR of [krunose/hr-hunspell](https://github.com/krunose/hr-hunspell) (November 2026) | Denis Lacković and the maintainers | LGPL |
+| Slovak | [`lists/wordlist_sk.txt`](lists/wordlist_sk.txt) | 1,153,294 | hunspell-sk 2.4.9 (25/09/2026) of [sk-spell](https://github.com/sk-spell/hunspell-sk) | sk-spell, maintained by Zdenko Podobný | MPL 1.1 |
+| Latvian | [`lists/wordlist_lv.txt`](lists/wordlist_lv.txt) | 1,860,351 | lv_LV 1.4.0 (2020), [dict.dv.lv](http://dict.dv.lv) | Janis Eisaks | LGPL 2.1 or later |
+| Bulgarian | [`lists/wordlist_bg.txt`](lists/wordlist_bg.txt) | 867,085 | OOo-spell-bg 4.3 (2010) of the [bgOffice](http://bgoffice.sourceforge.net) project | Radostin Radnev | MPL 1.1 |
 | Estonian | [`lists/wordlist_et.txt`](lists/wordlist_et.txt) | 845,082 | et_EE of LibreOffice (2008), on the word list of the Institute of the Estonian Language (EKI) | Jaak Pruulmann; EKI | LGPL, with EKI's licence agreement |
-| Belarusian | [`lists/wordlist_be.txt`](lists/wordlist_be.txt) | 309,583 | be_BY of LibreOffice (2023-09), official orthography of 2008, from the [Belarusian Grammar Database](https://github.com/Belarus/GrammarDB) | Aleś Bułojčyk, Uładzimir Koščanka | LGPL 3 (confirmed by its author, [`sources/be_BY/LICENCE-CHOSEN.md`](sources/be_BY/LICENCE-CHOSEN.md)) |
+| Belarusian | [`lists/wordlist_be.txt`](lists/wordlist_be.txt) | 1,258,830 | be_BY of LibreOffice (2023-09), official orthography of 2008, from the [Belarusian Grammar Database](https://github.com/Belarus/GrammarDB) | Aleś Bułojčyk, Uładzimir Koščanka | LGPL 3 (confirmed by its author, [`sources/be_BY/LICENCE-CHOSEN.md`](sources/be_BY/LICENCE-CHOSEN.md)) |
 
 Each original offers its licence or a choice of them, see its README or LICENSE in [`sources/`](sources/). The modified lists keep the licence shown above and
 come without warranty. [`tools/import-ranked.py`](tools/import-ranked.py) is under the LGPL 3 ([`licenses/LGPL-3.0.txt`](licenses/LGPL-3.0.txt), with
@@ -34,8 +34,11 @@ by `tools/import-hunspell.py` and keep the LGPL. The Estonian list also keeps th
 
 ## What was changed
 
-Most lists keep only part of the forms of a large dictionary: short forms, and longer ones whose word family the keyboard's own
-text shows. The rule comes from when every form took memory on the phone (all the Greek ones, about 98 MB). That step needs the keyboard's word counts, so the lists here are the reference. In every list: rules
+Some lists keep only part of the forms of a large dictionary: short forms, and longer ones whose word family the keyboard's own
+text shows. The rule comes from when every form took memory on the phone (all the Greek ones, about 98 MB). That step needs the keyboard's word counts, so the lists here are the reference.
+Since 2026-12-08 the Greek, Romanian, Croatian, Serbian, Bulgarian, Belarusian and Latvian lists have every form the rules give (before: 212,170 Romanian forms,
+191,014 Croatian, 258,836 Serbian, 220,853 Bulgarian, 309,583 Belarusian and 284,784 Latvian), and the Ukrainian and Slovak ones a wider part (forms of up to 8 letters,
+and longer ones whose beginning, without the last 5 letters but never shorter than 5, is that of a known word; before, 322,129 and 353,121 forms). Estonian, Swedish and Aragonese are as they were. In every list: rules
 applied to give plain forms; left out, forms with a hyphen, entries that are not words (3xl.net), abbreviations and the plurals of proper names; continuation classes
 not followed. The settings of each language are in `LANGUAGES` in the script.
 
@@ -45,10 +48,10 @@ not followed. The settings of each language are in `LANGUAGES` in the script.
   Verbs in -car and -zar take the rules M and S instead of A (busqué, not buscé).
 * **Romanian:** productive prefixes not applied (ne-, re-).
 * **Ukrainian:** the typographic apostrophe becomes the straight one.
-* **Belarusian (2026-12-06):** from be_BY of LibreOffice; forms with the apostrophe kept (сям'я, аб'ява); word families as for Slovak.
+* **Belarusian (2026-12-06):** from be_BY of LibreOffice; forms with the apostrophe kept (сям'я, аб'ява).
 * **Bulgarian (2026-12-05):** from the original OOo-spell-bg 4.3 package, whose `Copyright` file offers GPL 2+, LGPL 2.1+ or MPL 1.1 (LibreOffice's
-  copy carries only the GPL text); converted from Windows-1251 to UTF-8; word families as for Slovak.
-* **Slovak, Latvian and Estonian (2026-12-04):** the word families come from the keyboard's text and also from its Wikipedia counts (`"layers": True`),
+  copy carries only the GPL text); converted from Windows-1251 to UTF-8.
+* **Slovak, Latvian and Estonian (2026-12-04):** the word families (Slovak and Estonian; Latvian until 2026-12-08) come from the keyboard's text and also from its Wikipedia counts (`"layers": True`),
   as their own text is small. Morphological fields after an entry are not read as flags; a suffix and a prefix marked `CIRCUMFIX` go only together
   (Latvian «jā-» + the debitive, Slovak «naj-» + the superlative). Slovak: words marked `NOSUGGEST` (vulgar) left out. Latvian: the vocative of the
   nouns in -s and -š, which is the bare stem, left out. Estonian: compounds are not expanded (the keyboard reads them as two known words).
