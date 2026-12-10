@@ -12,10 +12,12 @@ The rest of the keyboard and its other dictionaries are not part of this reposit
 | Romanian | [`lists/wordlist_ro.txt`](lists/wordlist_ro.txt) | 1,020,841 | RoSpell 3.3.10 | Rospell Team | MPL 1.1 |
 | Ukrainian | [`lists/wordlist_uk.txt`](lists/wordlist_uk.txt) | 1,383,990 | uk_UA of LibreOffice, based on dict_uk | Andriy Rysin | MPL 1.1 |
 | Swedish | [`lists/wordlist_sv.txt`](lists/wordlist_sv.txt) | 270,000 | SFOL 2.42, in the form list of [ordfinnare.se](https://ordfinnare.se/sa-funkar-ordlistan/) | Göran Andersson | LGPL 3 |
-| Serbian | [`lists/wordlist_sr.txt`](lists/wordlist_sr.txt) | 2,385,628 | Serbian spelling dictionary of LibreOffice, sr-Latn (2019-04-19) | Milutin Smiljanić | LGPL 3 or later |
+| Serbian | [`lists/wordlist_sr.txt`](lists/wordlist_sr.txt) | 1,430,983 | Serbian spelling dictionary of LibreOffice, sr-Latn (2019-04-19) | Milutin Smiljanić | LGPL 3 or later |
 | Croatian | [`lists/wordlist_hr.txt`](lists/wordlist_hr.txt) | 1,017,744 | hr_HR of [krunose/hr-hunspell](https://github.com/krunose/hr-hunspell) (November 2026) | Denis Lacković and the maintainers | LGPL |
+| Bosnian, Croatian forms | [`lists/wordlist_bs_hr.txt`](lists/wordlist_bs_hr.txt) | 667,227 | the same hr_HR | the same | LGPL |
+| Bosnian, Serbian forms | [`lists/wordlist_bs_sr.txt`](lists/wordlist_bs_sr.txt) | 1,156,322 | the same sr-Latn | the same | LGPL 3 or later |
 | Slovak | [`lists/wordlist_sk.txt`](lists/wordlist_sk.txt) | 1,153,294 | hunspell-sk 2.4.9 (25/09/2026) of [sk-spell](https://github.com/sk-spell/hunspell-sk) | sk-spell, maintained by Zdenko Podobný | MPL 1.1 |
-| Latvian | [`lists/wordlist_lv.txt`](lists/wordlist_lv.txt) | 1,860,351 | lv_LV 1.4.0 (2020), [dict.dv.lv](http://dict.dv.lv) | Janis Eisaks | LGPL 2.1 or later |
+| Latvian | [`lists/wordlist_lv.txt`](lists/wordlist_lv.txt) | 1,357,620 | lv_LV 1.4.0 (2020), [dict.dv.lv](http://dict.dv.lv) | Janis Eisaks | LGPL 2.1 or later |
 | Bulgarian | [`lists/wordlist_bg.txt`](lists/wordlist_bg.txt) | 867,085 | OOo-spell-bg 4.3 (2010) of the [bgOffice](http://bgoffice.sourceforge.net) project | Radostin Radnev | MPL 1.1 |
 | Estonian | [`lists/wordlist_et.txt`](lists/wordlist_et.txt) | 845,082 | et_EE of LibreOffice (2008), on the word list of the Institute of the Estonian Language (EKI) | Jaak Pruulmann; EKI | LGPL, with EKI's licence agreement |
 | Belarusian | [`lists/wordlist_be.txt`](lists/wordlist_be.txt) | 1,258,830 | be_BY of LibreOffice (2023-09), official orthography of 2008, from the [Belarusian Grammar Database](https://github.com/Belarus/GrammarDB) | Aleś Bułojčyk, Uładzimir Koščanka | LGPL 3 (confirmed by its author, [`sources/be_BY/LICENCE-CHOSEN.md`](sources/be_BY/LICENCE-CHOSEN.md)) |
@@ -23,7 +25,7 @@ The rest of the keyboard and its other dictionaries are not part of this reposit
 Each original offers its licence or a choice of them, see its README or LICENSE in [`sources/`](sources/). The modified lists keep the licence shown above and
 come without warranty. [`tools/import-ranked.py`](tools/import-ranked.py) is under the LGPL 3 ([`licenses/LGPL-3.0.txt`](licenses/LGPL-3.0.txt), with
 [`licenses/GPL-3.0.txt`](licenses/GPL-3.0.txt)), like the Swedish list it makes; [`tools/import-hunspell.py`](tools/import-hunspell.py) is under the
-MPL 1.1 ([`licenses/MPL-1.1.txt`](licenses/MPL-1.1.txt)). The Serbian, Croatian, Latvian, Estonian and Belarusian lists are expanded from the Hunspell files in [`sources/`](sources/)
+MPL 1.1 ([`licenses/MPL-1.1.txt`](licenses/MPL-1.1.txt)). The Serbian, Croatian, Bosnian, Latvian, Estonian and Belarusian lists are expanded from the Hunspell files in [`sources/`](sources/)
 by `tools/import-hunspell.py` and keep the LGPL. The Estonian list also keeps the licence agreement of EKI's software, which allows any use
 (also selling) provided the agreement stays unaltered with every copy: it is in [`sources/et_EE/README_et_EE.txt`](sources/et_EE/README_et_EE.txt).
 
@@ -38,7 +40,11 @@ Some lists keep only part of the forms of a large dictionary: short forms, and l
 text shows. The rule comes from when every form took memory on the phone (all the Greek ones, about 98 MB). That step needs the keyboard's word counts, so the lists here are the reference.
 Since 2026-12-08 the Greek, Romanian, Croatian, Serbian, Bulgarian, Belarusian and Latvian lists have every form the rules give (before: 212,170 Romanian forms,
 191,014 Croatian, 258,836 Serbian, 220,853 Bulgarian, 309,583 Belarusian and 284,784 Latvian), and the Ukrainian and Slovak ones a wider part (forms of up to 8 letters,
-and longer ones whose beginning, without the last 5 letters but never shorter than 5, is that of a known word; before, 322,129 and 353,121 forms). Estonian, Swedish and Aragonese are as they were. In every list: rules
+and longer ones whose beginning, without the last 5 letters but never shorter than 5, is that of a known word; before, 322,129 and 353,121 forms). Estonian, Swedish and Aragonese are as they were.
+Since 2026-12-10 the file the phone compiles for a language may not pass 100 MiB, and the Serbian and Latvian lists are a part again: Serbian, forms of up to
+10 letters and longer ones of a known word family (the beginning without the last 5 letters); Latvian, up to 12 and the same. Bosnian, which has no list
+of its own, takes from the Croatian and the Serbian dictionaries the forms whose family the Bosnian text shows (up to 10 and 9 letters, and the longer
+ones of a known family): `bs_hr` and `bs_sr` in `LANGUAGES`. In every list: rules
 applied to give plain forms; left out, forms with a hyphen, entries that are not words (3xl.net), abbreviations and the plurals of proper names; continuation classes
 not followed. The settings of each language are in `LANGUAGES` in the script.
 

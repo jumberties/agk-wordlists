@@ -12,7 +12,11 @@ lists show: the rule comes from when every form took memory on the phone (829,00
 dictionaries are compiled files read in place, what a form costs is its room in the file, and Greek keeps them all
 (2026-12-08, docs/PREDICCIO.md §85: 0.6 points more words right for 5 MB). The same day the other fifteen were measured
 (§88): all the forms where the file stays moderate, a wider selection where all of them cost 19 to 31 MB (Ukrainian,
-Lithuanian, Slovak), and the old one where more forms gave nothing (Estonian, Armenian).
+Lithuanian, Slovak), and the old one where more forms gave nothing (Estonian, Armenian). On 2026-12-10 the phone's compiled
+file of a language got a cap of 100 MiB (the project author's decision): Polish, Serbian and Latvian went back to a
+selection and Lithuanian's got narrower (its HPLT layer had taken it to 102 MiB), each with room left for every vocabulary
+pack switched on, and Bosnian takes from the Croatian and the Serbian lists the forms whose family
+its own text shows (bs_hr, bs_sr; §95).
 """
 import re
 import sys
@@ -199,7 +203,7 @@ def is_word(form, apostrophe):
 def forms_of(tag, dic_path, aff_path):
     settings = LANGUAGES[tag]
     selection = settings.get("select")
-    beginnings = known_beginnings(tag, settings.get("layers", False)) if selection else None
+    beginnings = known_beginnings(settings.get("beginnings", tag), settings.get("layers", False)) if selection else None
     apostrophe = settings.get("apostrophe", False)
     kept, total = set(), 0
     for form in all_forms(dic_path, aff_path, settings):
@@ -254,6 +258,7 @@ LGPL = ("# This list is free software under the GNU Lesser General Public Licens
 SELECTED_22 = "# Changes by AGK (2026-11-22): the affix rules applied to give plain forms, and only part of them kept, as described in tools/import-hunspell.py.\n"
 SELECTED_12 = "# Changes by AGK (2026-12-04): the affix rules applied to give plain forms, and only part of them kept, as described in tools/import-hunspell.py.\n"
 ALL_FORMS = "# Changes by AGK (2026-12-08; only a selection of the forms until then): the affix rules applied to give plain forms, and what is not a word left out, as described in tools/import-hunspell.py.\n"
+CAPPED = "# Changes by AGK (2026-12-10; all the forms from 2026-12-08, a shorter selection before): the affix rules applied to give plain forms, and only part of them kept, as described in tools/import-hunspell.py.\n"
 WIDER = "# Changes by AGK (2026-12-08; a shorter selection until then): the affix rules applied to give plain forms, and only part of them kept, as described in tools/import-hunspell.py.\n"
 LANGUAGES = {
     "el": {
@@ -290,10 +295,11 @@ LANGUAGES = {
             "# Original package: Andriy Rysin, 2007-2017, https://github.com/brown-uk/dict_uk. See README_uk_UA.txt.\n" + SOURCE + WIDER,
     },
     "pl": {
+        "select": (8, 4, 5),  # all the forms 2026-12-08 to 12-10 (235 MiB compiled on the phone; 91 with this, §95)
         "no_prefixes": True,
         "header": "# Polish word forms from the sjp.pl spelling dictionary, 2026-05-11 (Hunspell), by tools/import-hunspell.py.\n"
             "# Used under the Creative Commons Attribution 4.0 International licence, https://creativecommons.org/licenses/by/4.0/\n"
-            "# Source: https://sjp.pl/sl/en/ See README_pl_PL.txt.\n" + ALL_FORMS,
+            "# Source: https://sjp.pl/sl/en/ See README_pl_PL.txt.\n" + CAPPED,
     },
     "nl": {
         "apostrophe": True,
@@ -303,20 +309,21 @@ LANGUAGES = {
     },
     "lt": {
         # The verb prefixes (ne-, be-, iš-, pri-…) on every form give 36 million: only the plain forms, the prefixed ones the text shows.
-        "select": (8, 5, 5),  # (6, 1, 5) until 2026-12-08
+        "select": (6, 5, 5),  # (6, 1, 5) until 2026-12-08, (8, 5, 5) to 12-10: 101.9 MiB on the phone with the HPLT layer, 94.2 with this (§95)
         "no_prefixes": True,
         "header": "# Lithuanian word forms selected from ispell-lt (Hunspell lt_LT of LibreOffice), by tools/import-hunspell.py: a modified version.\n"
             "# Copyright (c) 2000-2020, Albertas Agejevas and contributors. All rights reserved. Used under its BSD-style licence:\n"
             "# redistributions must retain this notice, the conditions and the disclaimer, which are in COPYING next to the original files.\n"
             "# THIS SOFTWARE IS PROVIDED BY COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES ARE DISCLAIMED.\n" +
-            "# Changes by AGK (2026-11-15; a wider selection since 2026-12-08): the suffix rules applied to give plain forms, without the prefixes, and only part of them kept, as\n"
+            "# Changes by AGK (2026-11-15; a wider selection 2026-12-08 to 12-10, then a narrower one): the suffix rules applied to give plain forms, without the prefixes, and only part of them kept, as\n"
             "# described in tools/import-hunspell.py.\n",
     },
     # Serbian and Croatian (2026-11-22). The Serbian list is the Latin one of the package (sr-Latn), Ekavian and Ijekavian.
     "sr": {
+        "select": (10, 5, 5),  # all the forms 2026-12-08 to 12-10 (134 MiB compiled on the phone; 84 with this, §95)
         "header": "# Serbian word forms from the Serbian spelling dictionary of LibreOffice by Milutin Smiljanić, sr-Latn.dic and\n"
             "# sr-Latn.aff (Hunspell), by tools/import-hunspell.py: a modified version. Offered under the GNU LGPL 3 or later, the MPL 2 or\n"
-            "# later or the GNU GPL 3 or later; used under the first.\n" + LGPL.format("3 or later") + ALL_FORMS,
+            "# later or the GNU GPL 3 or later; used under the first.\n" + LGPL.format("3 or later") + CAPPED,
     },
     "hr": {
         "header": "# Croatian word forms from hr_HR (Hunspell; Denis Lacković, 2003, and the maintainers of\n"
@@ -334,10 +341,11 @@ LANGUAGES = {
             "# the GNU LGPL 2.1 or the MPL 1.1; used under the last.\n" + MPL + SOURCE + WIDER,
     },
     "lv": {
+        "select": (12, 5, 5),  # all the forms 2026-12-08 to 12-10 (124 MiB compiled on the phone; 91 with this, §95)
         "keep": latvian_rule,
         "layers": True,   # its text is small: the word families its Wikipedia layer shows count too (known_beginnings)
         "header": "# Latvian word forms from lv_LV 1.4.0 (Hunspell; Copyright (C) 2002-2020 Janis Eisaks, http://dict.dv.lv), by\n"
-            "# tools/import-hunspell.py: a modified version.\n" + LGPL.format("2.1 or later") + ALL_FORMS,
+            "# tools/import-hunspell.py: a modified version.\n" + LGPL.format("2.1 or later") + CAPPED,
     },
     "et": {
         "select": (6, 2, 5),
@@ -397,6 +405,15 @@ LANGUAGES = {
             "# Its conditions and disclaimer are in README_ru_RU.txt, next to the original files.\n" + ALL_FORMS,
     },
 }
+
+# Bosnian has no list of its own (§38): it takes the Croatian and the Serbian forms (§68), all of them 2026-12-08 to 12-10, which
+# made its compiled file 156 MiB. Since then, the ones whose family Bosnian's own text shows ("beginnings"), each list with its
+# own rules: tools/import-hunspell.py bs_hr hr_HR.dic hr_HR.aff and bs_sr sr-Latn.dic sr-Latn.aff (88 MiB; §95).
+BOSNIAN = "# Changes by AGK (2026-12-10): the affix rules applied to give plain forms, and only the ones kept whose word family the Bosnian text shows, as described in tools/import-hunspell.py.\n"
+LANGUAGES["bs_hr"] = {**LANGUAGES["hr"], "select": (10, 5, 5), "beginnings": "bs",
+                      "header": LANGUAGES["hr"]["header"].replace(ALL_FORMS, "") + BOSNIAN}
+LANGUAGES["bs_sr"] = {**LANGUAGES["sr"], "select": (9, 5, 5), "beginnings": "bs",
+                      "header": LANGUAGES["sr"]["header"].replace(CAPPED, "") + BOSNIAN}
 
 
 def main(tag, dic_path, aff_path):
