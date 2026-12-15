@@ -404,6 +404,13 @@ LANGUAGES = {
             "# THIS IS A MODIFIED VERSION. Copyright (c) 1997-2008, Alexander I. Lebedev. All rights reserved.\n"
             "# Its conditions and disclaimer are in README_ru_RU.txt, next to the original files.\n" + ALL_FORMS,
     },
+    # Slovenian (2026-12-12, docs/PREDICCIO.md §102): sl_SI of LibreOffice (Amebis, Tomaž Erjavec, Aleš Košir, Primož Peterlin;
+    # affixes by Robert Ludvik), last changed there on 2012-10-16; its README offers the LGPL and the GPL, and AGK takes the LGPL.
+    "sl": {
+        "header": "# Slovenian word forms from sl_SI (Hunspell; Amebis, d.o.o., Tomaž Erjavec, Aleš Košir, Primož Peterlin; affix file by\n"
+            "# Robert Ludvik; LibreOffice/dictionaries, 2012-10-16), by tools/import-hunspell.py: a modified version. Its README says GNU/LGPL and GNU/GPL.\n"
+            + LGPL.format("2.1 or later") + "# Changes by AGK (2026-12-12): the affix rules applied to give plain forms, and what is not a word left out, as described in tools/import-hunspell.py.\n",
+    },
 }
 
 # Bosnian has no list of its own (§38): it takes the Croatian and the Serbian forms (§68), all of them 2026-12-08 to 12-10, which

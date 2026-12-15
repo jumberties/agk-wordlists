@@ -21,17 +21,26 @@ The rest of the keyboard and its other dictionaries are not part of this reposit
 | Bulgarian | [`lists/wordlist_bg.txt`](lists/wordlist_bg.txt) | 867,085 | OOo-spell-bg 4.3 (2010) of the [bgOffice](http://bgoffice.sourceforge.net) project | Radostin Radnev | MPL 1.1 |
 | Estonian | [`lists/wordlist_et.txt`](lists/wordlist_et.txt) | 845,082 | et_EE of LibreOffice (2008), on the word list of the Institute of the Estonian Language (EKI) | Jaak Pruulmann; EKI | LGPL, with EKI's licence agreement |
 | Belarusian | [`lists/wordlist_be.txt`](lists/wordlist_be.txt) | 1,258,830 | be_BY of LibreOffice (2023-09), official orthography of 2008, from the [Belarusian Grammar Database](https://github.com/Belarus/GrammarDB) | Aleś Bułojčyk, Uładzimir Koščanka | LGPL 3 (confirmed by its author, [`sources/be_BY/LICENCE-CHOSEN.md`](sources/be_BY/LICENCE-CHOSEN.md)) |
+| Asturian | [`lists/wordlist_ast.txt`](lists/wordlist_ast.txt) | 296,382 | `ast_ES.dic`, a list of stems with simplified flags, nearly all of them those of the [Softastur](http://softastur.org) spelling dictionary | Softastur and contributors | MPL 1.1 (see below) |
+| Slovenian | [`lists/wordlist_sl.txt`](lists/wordlist_sl.txt) | 879,566 | sl_SI of LibreOffice (2012-10-16), [LibreOffice/dictionaries](https://github.com/LibreOffice/dictionaries/tree/master/sl_SI) | Amebis, d.o.o., Tomaž Erjavec, Aleš Košir, Primož Peterlin; affix file by Robert Ludvik | LGPL (offered with the GPL) |
 
 Each original offers its licence or a choice of them, see its README or LICENSE in [`sources/`](sources/). The modified lists keep the licence shown above and
 come without warranty. [`tools/import-ranked.py`](tools/import-ranked.py) is under the LGPL 3 ([`licenses/LGPL-3.0.txt`](licenses/LGPL-3.0.txt), with
 [`licenses/GPL-3.0.txt`](licenses/GPL-3.0.txt)), like the Swedish list it makes; [`tools/import-hunspell.py`](tools/import-hunspell.py) is under the
-MPL 1.1 ([`licenses/MPL-1.1.txt`](licenses/MPL-1.1.txt)). The Serbian, Croatian, Bosnian, Latvian, Estonian and Belarusian lists are expanded from the Hunspell files in [`sources/`](sources/)
+MPL 1.1 ([`licenses/MPL-1.1.txt`](licenses/MPL-1.1.txt)). The Serbian, Croatian, Bosnian, Latvian, Estonian, Belarusian and Slovenian lists are expanded from the Hunspell files in [`sources/`](sources/)
 by `tools/import-hunspell.py` and keep the LGPL. The Estonian list also keeps the licence agreement of EKI's software, which allows any use
 (also selling) provided the agreement stays unaltered with every copy: it is in [`sources/et_EE/README_et_EE.txt`](sources/et_EE/README_et_EE.txt).
 
+## The licence of the Asturian list
+
+`ast_ES.dic` ([`sources/ast_ES/`](sources/ast_ES/)) states no licence. The Softastur dictionary it comes from is declared as MPL 1.1 where it is
+distributed for Mozilla and LibreOffice, while the README inside its package says GPL 3 or later. This project takes the MPL 1.1
+([`licenses/MPL-1.1.txt`](licenses/MPL-1.1.txt)) and publishes the list, the original and the rules under it. If Softastur says otherwise, write to
+agk@ukognos.com and it will be changed or withdrawn.
+
 ## Aragonese, from the Aragonario
 
-[`aragonario/`](aragonario/) holds the Aragonese map, forms, sentences and counts derived from the Aragonario of the Gobierno de Aragón, under **CC BY-SA 4.0**
+[`aragonario/`](aragonario/) holds the Aragonese map, forms, sentences, counts and variety lists derived from the Aragonario of the Gobierno de Aragón, under **CC BY-SA 4.0**
 (not one of the licences above). Their [README](aragonario/README.md) says what they are and what was changed.
 
 ## What was changed
@@ -48,6 +57,9 @@ ones of a known family): `bs_hr` and `bs_sr` in `LANGUAGES`. In every list: rule
 applied to give plain forms; left out, forms with a hyphen, entries that are not words (3xl.net), abbreviations and the plurals of proper names; continuation classes
 not followed. The settings of each language are in `LANGUAGES` in the script.
 
+* **Asturian:** `ast_ES.dic` has no affix file; the forms come from grammar rules written in [`tools/import-asturian.py`](tools/import-asturian.py)
+  (with [`tools/asturian-verb-exceptions.txt`](tools/asturian-verb-exceptions.txt)). Verbs that the keyboard's own text does not show only get their usual tenses;
+  the script also reads that text's word counts, so the list here is the reference.
 * **Greek:** the `.dic` already lists every form. Converted to UTF-8; forms with two accents left out. Since 2026-12-08 all the other
   forms are kept (before, 278,497 of them: those of up to 8 letters and the longer ones of known word families).
 * **Aragonese:** all forms kept, except diminutives and most feminines made from a consonant, which a spell checker can accept but a keyboard would suggest.
@@ -67,6 +79,9 @@ not followed. The settings of each language are in `LANGUAGES` in the script.
 
 | File | SHA-256 |
 |---|---|
+| `sources/ast_ES/ast_ES.dic` | `1cabe54b6222782be78a8f64fc5e35c02f43315b921d949b65fe59d5ab1e1f80` |
+| `sources/sl_SI/sl_SI.dic` | `e157aabf1a20d21f639d04cf79f019ff1a3eb623c6780a726ffa4293787fa0ab` |
+| `sources/sl_SI/sl_SI.aff` | `3cb3e84824959928c8004e07b37b9d2bcb84176095f514e134f006dbb14a0beb` |
 | `sources/el_GR/el_GR.dic` | `e5b9b9c2cf05bbc59e03fe302b462dae85968f822f4fc219a8ed2879d6943720` |
 | `sources/el_GR/el_GR.aff` | `868dfe13ad7d34251915a745e44d38542831463d56e60732ba3a5bc1dcca582a` |
 | `sources/an_ES/an_ES.dic` | `2eddd5cc7acd45a8e651864b29cc5a6442114eddf900d43292fbe7bbb9dd93c6` |
