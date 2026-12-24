@@ -295,7 +295,7 @@ LANGUAGES = {
             "# Original package: Andriy Rysin, 2007-2017, https://github.com/brown-uk/dict_uk. See README_uk_UA.txt.\n" + SOURCE + WIDER,
     },
     "pl": {
-        "select": (8, 4, 5),  # all the forms 2026-12-08 to 12-10 (235 MiB compiled on the phone; 91 with this, §95)
+        "select": (7, 4, 5),  # all the forms 2026-12-08 to 12-10 (235 MiB compiled on the phone), (8, 4, 5) to 12-22 (101 MiB with every vocabulary and the network, §121)
         "no_prefixes": True,
         "header": "# Polish word forms from the sjp.pl spelling dictionary, 2026-05-11 (Hunspell), by tools/import-hunspell.py.\n"
             "# Used under the Creative Commons Attribution 4.0 International licence, https://creativecommons.org/licenses/by/4.0/\n"
@@ -309,7 +309,7 @@ LANGUAGES = {
     },
     "lt": {
         # The verb prefixes (ne-, be-, iš-, pri-…) on every form give 36 million: only the plain forms, the prefixed ones the text shows.
-        "select": (6, 5, 5),  # (6, 1, 5) until 2026-12-08, (8, 5, 5) to 12-10: 101.9 MiB on the phone with the HPLT layer, 94.2 with this (§95)
+        "select": (8, 4, 5),  # (6, 1, 5) until 2026-12-08, (8, 5, 5) to 12-10 (101.9 MiB with the HPLT layer), (6, 5, 5) to 12-22: 101 MiB with the network (§95, §121)
         "no_prefixes": True,
         "header": "# Lithuanian word forms selected from ispell-lt (Hunspell lt_LT of LibreOffice), by tools/import-hunspell.py: a modified version.\n"
             "# Copyright (c) 2000-2020, Albertas Agejevas and contributors. All rights reserved. Used under its BSD-style licence:\n"
@@ -329,6 +329,15 @@ LANGUAGES = {
         "header": "# Croatian word forms from hr_HR (Hunspell; Denis Lacković, 2003, and the maintainers of\n"
             "# https://github.com/krunose/hr-hunspell), by tools/import-hunspell.py: a modified version. Its README says LGPL/SISSL.\n"
             + LGPL.format("2.1") + ALL_FORMS,
+    },
+    # Indonesian and Afrikaans (2026-12-24). Not Icelandic: part of its list is CC BY-SA. Not Filipino: its list is GPL.
+    "id": {
+        "header": "# Indonesian word forms from id_ID (Hunspell; Kamus Indonesia, in the LibreOffice dictionaries), by tools/import-hunspell.py:\n"
+            "# a modified version.\n" + LGPL.format("3") + "# Changes by AGK (2026-12-24): the affix rules applied to give plain forms, and what is not a word left out, as described in tools/import-hunspell.py.\n",
+    },
+    "af": {
+        "header": "# Afrikaans word forms from af_ZA (Hunspell; Translate.org.za, in the LibreOffice dictionaries), by tools/import-hunspell.py:\n"
+            "# a modified version.\n" + LGPL.format("2.1") + "# Changes by AGK (2026-12-24): the affix rules applied to give plain forms, and what is not a word left out, as described in tools/import-hunspell.py.\n",
     },
     # Slovak, Latvian, Estonian and Bulgarian (2026-12-04). The numbers of "select" are the neighbours' (Croatian, Lithuanian,
     # Russian; Estonian's endings are longer), still to be measured against each language's held-out text.
@@ -404,7 +413,7 @@ LANGUAGES = {
             "# THIS IS A MODIFIED VERSION. Copyright (c) 1997-2008, Alexander I. Lebedev. All rights reserved.\n"
             "# Its conditions and disclaimer are in README_ru_RU.txt, next to the original files.\n" + ALL_FORMS,
     },
-    # Slovenian (2026-12-12, docs/PREDICCIO.md §102): sl_SI of LibreOffice (Amebis, Tomaž Erjavec, Aleš Košir, Primož Peterlin;
+    # Slovenian (2026-12-12, docs/PREDICCIO.md §103): sl_SI of LibreOffice (Amebis, Tomaž Erjavec, Aleš Košir, Primož Peterlin;
     # affixes by Robert Ludvik), last changed there on 2012-10-16; its README offers the LGPL and the GPL, and AGK takes the LGPL.
     "sl": {
         "header": "# Slovenian word forms from sl_SI (Hunspell; Amebis, d.o.o., Tomaž Erjavec, Aleš Košir, Primož Peterlin; affix file by\n"

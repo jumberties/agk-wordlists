@@ -23,11 +23,13 @@ The rest of the keyboard and its other dictionaries are not part of this reposit
 | Belarusian | [`lists/wordlist_be.txt`](lists/wordlist_be.txt) | 1,258,830 | be_BY of LibreOffice (2023-09), official orthography of 2008, from the [Belarusian Grammar Database](https://github.com/Belarus/GrammarDB) | Aleś Bułojčyk, Uładzimir Koščanka | LGPL 3 (confirmed by its author, [`sources/be_BY/LICENCE-CHOSEN.md`](sources/be_BY/LICENCE-CHOSEN.md)) |
 | Asturian | [`lists/wordlist_ast.txt`](lists/wordlist_ast.txt) | 296,382 | `ast_ES.dic`, a list of stems with simplified flags, nearly all of them those of the [Softastur](http://softastur.org) spelling dictionary | Softastur and contributors | MPL 1.1 (see below) |
 | Slovenian | [`lists/wordlist_sl.txt`](lists/wordlist_sl.txt) | 879,566 | sl_SI of LibreOffice (2012-10-16), [LibreOffice/dictionaries](https://github.com/LibreOffice/dictionaries/tree/master/sl_SI) | Amebis, d.o.o., Tomaž Erjavec, Aleš Košir, Primož Peterlin; affix file by Robert Ludvik | LGPL (offered with the GPL) |
+| Indonesian | [`lists/wordlist_id.txt`](lists/wordlist_id.txt) | 159,426 | id_ID (Kamus Indonesia) of [hunspell-id](https://github.com/shuLhan/hunspell-id), in [LibreOffice/dictionaries](https://github.com/LibreOffice/dictionaries/tree/master/id) (downloaded 2026-12-24) | hunspell-id authors: Benitius Brevoort, Andika Triwidada, Ammar Shadiq and others, see its README | LGPL 3 |
+| Afrikaans | [`lists/wordlist_af.txt`](lists/wordlist_af.txt) | 148,143 | af_ZA of [LibreOffice/dictionaries](https://github.com/LibreOffice/dictionaries/tree/master/af_ZA) (downloaded 2026-12-24) | Translate.org.za: Bernard A. Nieuwoudt, Danie Viljoen, Dwayne Bailey, Renier de Vos | LGPL 2.1 |
 
 Each original offers its licence or a choice of them, see its README or LICENSE in [`sources/`](sources/). The modified lists keep the licence shown above and
 come without warranty. [`tools/import-ranked.py`](tools/import-ranked.py) is under the LGPL 3 ([`licenses/LGPL-3.0.txt`](licenses/LGPL-3.0.txt), with
 [`licenses/GPL-3.0.txt`](licenses/GPL-3.0.txt)), like the Swedish list it makes; [`tools/import-hunspell.py`](tools/import-hunspell.py) is under the
-MPL 1.1 ([`licenses/MPL-1.1.txt`](licenses/MPL-1.1.txt)). The Serbian, Croatian, Bosnian, Latvian, Estonian, Belarusian and Slovenian lists are expanded from the Hunspell files in [`sources/`](sources/)
+MPL 1.1 ([`licenses/MPL-1.1.txt`](licenses/MPL-1.1.txt)). The Serbian, Croatian, Bosnian, Latvian, Estonian, Belarusian, Slovenian, Indonesian and Afrikaans lists are expanded from the Hunspell files in [`sources/`](sources/)
 by `tools/import-hunspell.py` and keep the LGPL. The Estonian list also keeps the licence agreement of EKI's software, which allows any use
 (also selling) provided the agreement stays unaltered with every copy: it is in [`sources/et_EE/README_et_EE.txt`](sources/et_EE/README_et_EE.txt).
 
@@ -82,6 +84,10 @@ not followed. The settings of each language are in `LANGUAGES` in the script.
 | `sources/ast_ES/ast_ES.dic` | `1cabe54b6222782be78a8f64fc5e35c02f43315b921d949b65fe59d5ab1e1f80` |
 | `sources/sl_SI/sl_SI.dic` | `e157aabf1a20d21f639d04cf79f019ff1a3eb623c6780a726ffa4293787fa0ab` |
 | `sources/sl_SI/sl_SI.aff` | `3cb3e84824959928c8004e07b37b9d2bcb84176095f514e134f006dbb14a0beb` |
+| `sources/id_ID/id_ID.dic` | `775ff17a52801f3d2ee80120952fb44cc9bac6c3cf61740de775e439851a5803` |
+| `sources/id_ID/id_ID.aff` | `c625d5b237a489c452cf1f9c666600103e8093667dff89e7030a24217995dc79` |
+| `sources/af_ZA/af_ZA.dic` | `8d806f90146059ea18b49c2352d188bd27dcc571a06815794facaa176aa5a5de` |
+| `sources/af_ZA/af_ZA.aff` | `fdfcdd04d700fc4ac94be63930167fa942ee5ffb471b52a6f4e0c68362dd63d2` |
 | `sources/el_GR/el_GR.dic` | `e5b9b9c2cf05bbc59e03fe302b462dae85968f822f4fc219a8ed2879d6943720` |
 | `sources/el_GR/el_GR.aff` | `868dfe13ad7d34251915a745e44d38542831463d56e60732ba3a5bc1dcca582a` |
 | `sources/an_ES/an_ES.dic` | `2eddd5cc7acd45a8e651864b29cc5a6442114eddf900d43292fbe7bbb9dd93c6` |
